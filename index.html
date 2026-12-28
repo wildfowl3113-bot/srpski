@@ -16,7 +16,10 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-he
 :focus-visible{outline:3px solid #0a6ea8;outline-offset:2px}
 h1,h2,h3,p{margin:0}h1{font-size:28px;line-height:1.1}h1:focus{outline:0}svg{display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style><link rel="stylesheet" href="cards-launch.css?v=2"><script src="studio.js"></script></head><body>
+</style><link rel="stylesheet" href="cards-launch.css?v=2"><script src="studio.js"></script><style>
+#cards-launch .cl-deck-prompt{position:absolute;top:calc(50% + 64px);left:50%;transform:translateX(-50%);font-size:13px;font-weight:500;line-height:1.25;letter-spacing:.02em;color:#c6bcd7;white-space:nowrap;pointer-events:none}
+#cards-launch .cl-stage.cl-turning .cl-deck-prompt,#cards-launch .cl-stage.cl-buddy-visible .cl-deck-prompt,#cards-launch .cl-stage.cl-focus-view .cl-deck-prompt{display:none}
+</style></head><body>
 <style>
 #home{height:100%;overflow-y:auto}
 .hero{padding:28px max(5vw,16px) 0;max-width:980px;margin:auto}.hero h1{font-size:clamp(34px,7vw,52px)}.hero p{max-width:52ch;margin-top:8px}
@@ -246,6 +249,7 @@ main>p{font-size:15px;line-height:1.42;color:var(--soft)}
 <div class="cl-card" data-card="pink" data-pos="right"><span class="cl-corner">SR</span><div class="cl-card-content"><svg viewBox="0 0 48 48"><path d="M24 39 8 23a9 9 0 0 1 16-9 9 9 0 0 1 16 9L24 39Z"/></svg><b>Hvala!</b></div></div>
 <div class="cl-card" data-card="violet" data-pos="left"><span class="cl-corner">SR</span><div class="cl-card-content"><svg viewBox="0 0 48 48"><path d="M8 17h27v13a9 9 0 0 1-9 9h-9a9 9 0 0 1-9-9V17ZM35 19h4a6 6 0 0 1 0 12h-4M15 11v-4m9 4V7"/></svg><b>Kafa</b></div></div>
 </div>
+<span class="cl-deck-prompt" aria-hidden="true">жми скорее!</span>
 <div class="cl-buddy" aria-hidden="true"><svg viewBox="0 0 220 220"><defs><linearGradient id="buddyBody" x1="0" y1="0" x2="1" y2="1"><stop style="stop-color:var(--buddy-light)"/><stop offset=".55" style="stop-color:var(--buddy)"/><stop offset="1" style="stop-color:var(--buddy-dark)"/></linearGradient><linearGradient id="buddyRear" x1="0" y1="0" x2="1" y2="1"><stop style="stop-color:var(--buddy-back)"/><stop offset="1" style="stop-color:var(--buddy-back)"/></linearGradient></defs>
 <g class="cl-rear"><rect x="35" y="46" width="117" height="140" rx="35" fill="url(#buddyRear)" stroke="#302b43" stroke-width="2.8" transform="rotate(-12 93 116)"/><path d="M47 75q-8 32 4 61" fill="none" stroke="#eee7ff" stroke-width="5" stroke-linecap="round" opacity=".6"/></g>
 <g class="cl-character-face"><path d="M79 33Q68 37 66 51L58 147Q55 178 82 185L134 194Q162 197 173 176L186 70Q189 41 163 35Z" fill="url(#buddyBody)" stroke="#302b43" stroke-width="3"/><path d="M147 35Q149 51 161 55L184 57Q188 43 163 35Z" style="fill:var(--buddy-light);stroke:var(--buddy-dark)" stroke-width="1.5"/><path d="M76 57q6-13 19-14" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".6"/><g class="cl-eye-shapes" fill="#302b43"><ellipse cx="109" cy="102" rx="7.6" ry="11"/><ellipse cx="145" cy="105" rx="7.6" ry="11"/><ellipse cx="110" cy="98" rx="2" ry="3" fill="#fff"/><ellipse cx="146" cy="101" rx="2" ry="3" fill="#fff"/></g><ellipse cx="98" cy="118" rx="8" ry="4" style="fill:var(--buddy-cheek)" opacity=".78"/><ellipse cx="154" cy="120" rx="8" ry="4" style="fill:var(--buddy-cheek)" opacity=".78"/><path class="cl-base-mouth" d="M118 126q10 10 20 2" fill="none" stroke="#302b43" stroke-width="3" stroke-linecap="round"/><path d="M59 134q-15-6-19 5m133 3q13-4 18-11" style="stroke:var(--buddy)" stroke-width="9" stroke-linecap="round" fill="none"/>
