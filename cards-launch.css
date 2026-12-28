@@ -1,0 +1,116 @@
+.cl-stage{position:relative;width:min(100%,410px);height:min(76svh,735px);min-height:480px;max-height:780px;overflow:hidden;isolation:isolate;background:#221c30;border-radius:34px;border:1px solid #433b53;box-shadow:0 26px 65px #08060c99;--buddy:#d7f56b;--buddy-light:#f0ffb2;--buddy-dark:#a3bd46;--buddy-back:#a997ec;--buddy-cheek:#eea8c4}.cl-stage::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% 48%,#e9dbff0a,transparent 60%)}.cl-stage[data-color=pink]{--buddy:#eea8c4;--buddy-light:#ffdeeb;--buddy-dark:#c87da0;--buddy-back:#a997ec;--buddy-cheek:#df7e9c}.cl-stage[data-color=violet]{--buddy:#a997ec;--buddy-light:#d8cbff;--buddy-dark:#806acb;--buddy-back:#eea8c4;--buddy-cheek:#edb3c4}
+.cl-sign{position:absolute;left:50%;top:50%;width:260px;height:240px;transform:translate(-50%,-50%);padding:0;background:transparent;border-radius:40px;display:grid;place-items:center;z-index:2;transition:top .56s cubic-bezier(.22,.9,.24,1),transform .56s cubic-bezier(.22,.9,.24,1);outline-offset:3px}.cl-stage.cl-open .cl-sign{top:22%;transform:translate(-50%,-50%) scale(.73)}.cl-stage.cl-focus-view .cl-sign,.cl-stage.cl-focus-view .cl-menu{display:none}
+.cl-deck{position:absolute;width:260px;height:240px;scale:.5;transform-origin:50% 50%;filter:drop-shadow(0 14px 18px #07051066)}.cl-card{position:absolute;top:33px;left:70px;width:120px;height:166px;border:2px solid #30283f;border-radius:24px;color:#30283f;display:grid;place-items:center;box-shadow:inset 0 1px 0 #ffffff55,0 4px 8px #10091c35;transform-origin:center;transition:transform .70s cubic-bezier(.25,.75,.25,1)}.cl-card[data-card=lime]{background:var(--lime)}.cl-card[data-card=pink]{background:var(--pink)}.cl-card[data-card=violet]{background:var(--violet)}.cl-card[data-pos=front]{z-index:3;transform:translate(0,-4px) rotate(-2deg);}.cl-card[data-pos=left]{z-index:1;transform:translate(-56px,12px) rotate(-23deg) scale(.93)}.cl-card[data-pos=right]{z-index:2;transform:translate(56px,12px) rotate(23deg) scale(.93)}.cl-card:before{content:"";position:absolute;inset:8px;border-radius:17px;border:1px solid #39284822}.cl-card .cl-card-content{position:relative;display:grid;place-items:center;gap:10px;align-content:center;text-align:center;padding:7px;transition:transform .7s}.cl-card svg{width:38px;height:38px;stroke:#342945;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.cl-card b{font-size:18px;font-weight:750;line-height:1.08;letter-spacing:-.4px}.cl-card .cl-corner{position:absolute;top:11px;left:13px;font-size:10px;opacity:.64;font-weight:750}.cl-card[data-pos=left] .cl-card-content{transform:translateX(-11px)}.cl-card[data-pos=right] .cl-card-content{transform:translateX(10px)}
+@keyframes clockwise-turn{0%{transform:rotate(0deg) scale(1);opacity:1}30%{transform:rotate(99deg) scale(.94);opacity:1}70%{transform:rotate(270deg) scale(.59);opacity:1}89%{transform:rotate(344deg) scale(.30);opacity:.8}100%{transform:rotate(360deg) scale(.20);opacity:0}}.cl-stage.cl-turning .cl-deck{animation:clockwise-turn 1000ms cubic-bezier(.2,.69,.36,1) both}.cl-stage.cl-buddy-visible .cl-deck{display:none}
+.cl-buddy{position:absolute;width:220px;height:220px;display:none;filter:drop-shadow(0 14px 15px #0b061b55);transform-origin:center}.cl-stage:not(.cl-focus-view) .cl-buddy{scale:.64}.cl-buddy svg{width:100%;height:100%;overflow:visible}.cl-stage.cl-buddy-visible .cl-buddy{display:block;animation:appear .39s cubic-bezier(.22,1.12,.35,1) both}@keyframes appear{0%{transform:scale(.28);opacity:0}62%{transform:scale(1.10);opacity:1}100%{transform:scale(1);opacity:1}}.cl-character-face{animation:float 4.1s ease-in-out infinite;transform-origin:50% 50%}.cl-eye-shapes{animation:blink 4.9s ease-in-out infinite;transform-origin:50% 51%}.cl-rear{animation:rearFloat 4.1s ease-in-out infinite;transform-origin:center}@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}@keyframes rearFloat{0%,100%{transform:translate(-5px,2px) rotate(-5deg)}50%{transform:translate(-10px,-3px) rotate(-12deg)}}@keyframes blink{0%,42%,47%,100%{transform:scaleY(1)}44%,45%{transform:scaleY(.1)}}
+.cl-trail{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:1}.cl-bubble{position:absolute;left:0;top:0;width:var(--size);height:var(--size);margin:calc(var(--size) / -2);border-radius:50%;background:var(--bubble);border:1px solid #ffffff50;box-shadow:inset 2px 2px 3px #ffffff60;opacity:0;animation:bubble-drift 720ms var(--delay) ease-out both}@keyframes bubble-drift{0%{transform:translate(var(--x),var(--y)) scale(.45);opacity:.92}30%{opacity:.82;transform:translate(calc(var(--x) + var(--dx) * .28),calc(var(--y) + var(--dy) * .28)) scale(1.05)}100%{transform:translate(calc(var(--x) + var(--dx)),calc(var(--y) + var(--dy))) scale(.38);opacity:0}}
+.cl-menu{position:absolute;left:24px;right:24px;top:41%;display:grid;gap:10px;z-index:3;opacity:0;visibility:hidden;transform:translateY(15px);transition:opacity .32s ease,transform .4s ease,visibility .32s}.cl-stage.cl-open .cl-menu{visibility:visible;opacity:1;transform:translateY(0);transition-delay:.16s}.cl-menu-brand{text-align:center;font-size:26px;letter-spacing:-1.6px;font-weight:750;margin:0 0 11px}.cl-menu-brand b{color:var(--buddy)}.cl-menu button{background:#ffffff10;border:1px solid #645872;min-height:64px;border-radius:17px;padding:12px 14px;font-size:17px;font-weight:650;transition:transform .18s}.cl-menu button.cl-primary{background:var(--lime);color:#29223c;border-color:var(--lime)}.cl-menu button:active{transform:scale(.97)}.cl-menu button.cl-tertiary{background:transparent;border-color:transparent;min-height:48px;color:#c3bacc;font-size:15px}
+/* Companion: this wrapper is animated only on navigation; the inner SVG handles gestures. */
+.cl-stage.cl-focus-view .cl-sign{display:grid;left:calc(100% - 46px);top:40px;transform:translate(-50%,-50%) scale(.38);z-index:7;transition:left .72s cubic-bezier(.22,.9,.23,1),top .72s cubic-bezier(.22,.9,.23,1),transform .72s cubic-bezier(.22,.9,.23,1)}
+.cl-sign{transition:left .56s cubic-bezier(.22,.9,.24,1),top .56s cubic-bezier(.22,.9,.24,1),transform .56s cubic-bezier(.22,.9,.24,1)}
+.cl-stage.cl-focus-view .cl-buddy{filter:drop-shadow(0 5px 9px #08061355)}
+.cl-stage.cl-focus-view .cl-sign:hover{filter:brightness(1.09)}.cl-stage.cl-focus-view .cl-sign:focus-visible{outline-offset:8px}
+.cl-stage.cl-focus-view .cl-character-face{animation:float 4.5s ease-in-out infinite}
+.cl-buddy .cl-action{display:none}.cl-stage[data-action=smile] .cl-smile-action,.cl-stage[data-action=phone] .cl-phone-action,.cl-stage[data-action=smoke] .cl-smoke-action,.cl-stage[data-action=beer] .cl-beer-action,.cl-stage[data-action=sleep] .cl-sleep-action{display:block}
+.cl-stage[data-action=smile] .cl-base-mouth,.cl-stage[data-action=sleep] .cl-base-mouth,.cl-stage[data-action=sleep] .cl-eye-shapes,.cl-stage[data-action=smile] .cl-eye-shapes{visibility:hidden}
+.cl-stage[data-action=phone] .cl-phone-action{animation:phoneWiggle .9s ease-in-out infinite;transform-origin:160px 105px}
+.cl-stage[data-action=smoke] .cl-smoke-wisp{animation:wisp 2.2s ease-out infinite;transform-origin:184px 106px}
+.cl-stage[data-action=beer] .cl-bottle{animation:pour 2.5s ease-in-out infinite;transform-origin:68px 129px}
+.cl-stage[data-action=beer] .cl-stream{animation:stream 2.5s ease-in-out infinite}
+.cl-stage[data-action=sleep] .cl-sleep-action .cl-z{animation:zzz 2s ease-out infinite}
+.cl-stage[data-action=sleep] .cl-character-face{animation:doze 2.8s ease-in-out infinite;transform-origin:55% 80%}
+@keyframes phoneWiggle{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}@keyframes wisp{0%{opacity:0;transform:translate(0,7px) scale(.75)}20%{opacity:.85}100%{opacity:0;transform:translate(1px,-13px) scale(1.12)}}@keyframes pour{0%,100%{transform:rotate(-4deg)}30%,70%{transform:rotate(70deg)}}@keyframes stream{0%,15%,88%,100%{opacity:0}30%,70%{opacity:1}}@keyframes zzz{0%{transform:translateY(8px);opacity:0}20%{opacity:1}100%{transform:translateY(-9px);opacity:0}}@keyframes doze{0%,100%{transform:translateY(2px) rotate(9deg)}50%{transform:translateY(-3px) rotate(7deg)}}
+/* Fourth menu item and matching game. */
+.cl-menu{top:36%;gap:8px}.cl-menu-brand{margin-bottom:5px}.cl-menu button{min-height:56px}.cl-menu button.cl-tertiary{min-height:44px}
+
+/* Production: a fullscreen, minimal launch screen. The very same sign flies to the app header. */
+#cards-launch{position:fixed;inset:0;z-index:80;pointer-events:none;font-family:Rubik,system-ui,sans-serif;color:#f6f1fc}
+#cards-launch .cl-stage{position:absolute;inset:0;width:100%;height:100%;max-height:none;min-height:0;border:0;border-radius:0;background:#221c30;box-shadow:none;pointer-events:auto;--lime:#d7f56b;--pink:#eea8c4;--violet:#a997ec}
+#cards-launch .cl-stage.cl-focus-view{background:transparent;pointer-events:none}
+#cards-launch .cl-stage.cl-focus-view:before{display:none}
+#cards-launch .cl-stage.cl-focus-view .cl-menu,#cards-launch .cl-stage.cl-focus-view .cl-deck,#cards-launch .cl-stage.cl-focus-view .cl-trail{display:none}
+#cards-launch .cl-sign{min-width:0;min-height:0;max-width:none;max-height:none;cursor:pointer;pointer-events:auto}
+#cards-launch .cl-stage.cl-focus-view .cl-sign{display:grid;left:var(--cl-corner-x,calc(100% - 45px));top:var(--cl-corner-y,40px);transform:translate(-50%,-50%) scale(.35);z-index:90}
+#cards-launch .cl-stage.cl-focus-view .cl-sign:focus-visible{outline:5px solid #d7f56b;outline-offset:3px}
+#cards-launch .cl-stage:not(.cl-focus-view) .cl-sign{transition:left .62s cubic-bezier(.22,.9,.24,1),top .62s cubic-bezier(.22,.9,.24,1),transform .62s cubic-bezier(.22,.9,.24,1)}
+#cards-launch .cl-menu{left:50%;right:auto;width:min(350px,calc(100% - 42px));top:36%;transform:translate(-50%,15px);gap:8px}
+#cards-launch .cl-stage.cl-open .cl-menu{transform:translate(-50%,0)}
+#cards-launch .cl-menu button{color:#f6f1fc;background:#ffffff10;border-color:#645872;min-height:56px}
+#cards-launch .cl-menu .cl-primary{background:#d7f56b;color:#29223c;border-color:#d7f56b}
+#cards-launch .cl-menu .cl-tertiary{color:#c3bacc;background:transparent;border-color:transparent;min-height:44px}
+#cards-launch .cl-menu button:disabled{opacity:.55;cursor:default}
+#cards-launch .cl-menu .cl-menu-brand{color:#f6f1fc}
+#cards-launch .cl-stage.cl-open .cl-sign{top:22%;transform:translate(-50%,-50%) scale(.70)}
+#cards-launch .cl-stage.cl-open.cl-focus-view .cl-sign{left:var(--cl-corner-x);top:var(--cl-corner-y);transform:translate(-50%,-50%) scale(.35)}
+#cards-launch .cl-card svg{display:block}
+#cards-launch .cl-sign .cl-deck{scale:.5}
+#cards-launch .cl-stage:not(.cl-focus-view) .cl-buddy{scale:.64}
+#cards-launch .cl-stage.cl-focus-view .cl-buddy{scale:1}
+body.cards-companion #top{padding-right:106px;min-height:65px}
+body.cards-companion #home .brandbar{padding-right:106px}
+body.cards-companion #home .brandbar .brandtext{display:none}
+body.cards-companion #home .brandbar .lang-tag{display:none}
+body.cards-companion #home .brandbar .lang-nav{gap:5px}
+#cards-menu-back{background:var(--tile);border:1px solid var(--line);border-radius:10px;padding:0 10px;font-weight:650;font-size:13px;min-height:40px}
+#cards-about{height:100%;overflow:auto;background:var(--bg);color:var(--ink);padding:0 16px 30px}
+#cards-about .ca-shell{max-width:650px;margin:auto;padding:14px 0}
+#cards-about .ca-top{min-height:68px;padding:4px 90px 12px 0;display:flex;align-items:center;gap:12px}
+#cards-about .ca-back{min-height:42px;background:var(--tile);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:0 13px;font-weight:650}
+#cards-about h1{font-size:30px;letter-spacing:-.8px;margin:10px 0 6px}
+#cards-about p{color:var(--soft);line-height:1.5}
+#cards-about .ca-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:19px 0}
+#cards-about .ca-stat,#cards-about .ca-card{background:var(--app);border:1px solid var(--line);border-radius:16px;padding:15px}
+#cards-about .ca-stat b{font-size:27px;line-height:1.1;display:block;color:var(--ok);font-weight:750}
+#cards-about .ca-stat small{color:var(--soft);font-size:14px}
+#cards-about .ca-card{margin:10px 0;display:grid;gap:7px}
+#cards-about .ca-card h2{font-size:17px;font-weight:650}
+#cards-about .ca-card ul{margin:0;padding-left:20px;color:var(--soft);display:grid;gap:5px}
+#cards-support-modal{width:min(430px,calc(100% - 28px));max-height:calc(100dvh - 34px);padding:22px 18px;border:1px solid var(--line);background:var(--app);color:var(--ink);border-radius:24px;box-shadow:0 18px 70px #12081e55;overflow:auto}
+#cards-support-modal::backdrop{background:#160f25a6;backdrop-filter:blur(3px)}
+#cards-support-modal h2{font-size:25px;line-height:1.15;text-align:center;margin:8px 0 14px}
+#cards-support-modal p{text-align:center;color:var(--soft);margin:10px 0}
+#cards-support-modal .cs-actions{display:grid;gap:8px;margin-top:16px}
+#cards-support-modal .cs-actions button{background:var(--tile);color:var(--ink);min-height:48px;border-radius:13px;font-size:16px;font-weight:650;border:1px solid var(--line)}
+#cards-support-modal .cs-actions .cs-primary{background:#d7f56b;color:#302b43;border-color:#d7f56b}
+#cards-support-modal .cs-actions .cs-close{background:transparent;border-color:transparent}
+#cards-support-modal .pay{margin:12px 0 0;text-align:left}
+#cards-support-modal #cs-heart{font-size:30px;text-align:center;color:#eea8c4;line-height:1}
+#cards-support-modal #cs-status{font-size:13px}
+@media(max-width:680px){body.cards-companion #top{padding-right:99px;min-height:60px;gap:6px}
+body.cards-companion #top .scr{font-size:13px;padding:0 8px}
+body.cards-companion #home .brandbar{padding-right:84px}
+#cards-launch .cl-stage.cl-focus-view .cl-sign,#cards-launch .cl-stage.cl-open.cl-focus-view .cl-sign{transform:translate(-50%,-50%) scale(.31)}
+#cards-launch .cl-sign{transform:translate(-50%,-50%) scale(.87)}
+#cards-launch .cl-stage.cl-open:not(.cl-focus-view) .cl-sign{transform:translate(-50%,-50%) scale(.65)}
+#cards-launch .cl-menu{top:36%}}
+@media(max-width:365px){#cards-launch .cl-menu button{font-size:15px;min-height:49px}body.cards-companion #top{padding-right:92px}#cards-menu-back{font-size:12px;padding-inline:7px}}
+@media(max-height:530px){#cards-launch .cl-menu{top:30%;gap:6px}#cards-launch .cl-menu button{min-height:44px;padding:7px}#cards-launch .cl-stage.cl-open:not(.cl-focus-view) .cl-sign{top:15%;transform:translate(-50%,-50%) scale(.56)}#cards-launch .cl-menu-brand{font-size:22px;margin-bottom:0}}
+/* The complete beer action takes eight seconds: pour, sip with eyes closed, hiccup and bubbles. */
+.cl-stage[data-action=beer] .cl-bottle{animation:cl-beer-bottle 8s ease-in-out both;transform-origin:68px 129px}
+.cl-stage[data-action=beer] .cl-stream{animation:cl-beer-stream 8s linear both}
+.cl-stage[data-action=beer] .cl-beer-mug{animation:cl-beer-mug 8s ease-in-out both;transform-origin:132px 167px}
+.cl-stage[data-action=beer] .cl-beer-liquid{animation:cl-beer-fill 8s linear both;transform-origin:132px 185px}
+.cl-stage[data-action=beer] .cl-beer-foam{animation:cl-beer-foam 8s linear both}
+.cl-stage[data-action=beer] .cl-eye-shapes{animation:cl-beer-eyes 8s linear both}
+.cl-stage[data-action=beer] .cl-beer-closed{animation:cl-beer-closed 8s linear both}
+.cl-stage[data-action=beer] .cl-beer-hic{animation:cl-hic-mouth 8s linear both}
+.cl-stage[data-action=beer] .cl-base-mouth{animation:cl-mouth-beer 8s linear both}
+.cl-stage[data-action=beer] .cl-character-face{animation:cl-beer-body 8s ease-in-out both;transform-origin:50% 70%}
+.cl-stage[data-action=beer] .cl-hic-bubble{animation:cl-hic-bubble 2s 5.45s ease-out both}
+.cl-stage[data-action=beer] .cl-hic-bubble:nth-child(2){animation-delay:5.65s}.cl-stage[data-action=beer] .cl-hic-bubble:nth-child(3){animation-delay:5.83s}.cl-stage[data-action=beer] .cl-hic-bubble:nth-child(4){animation-delay:6s}
+@keyframes cl-beer-bottle{0%{opacity:1;transform:rotate(-4deg)}12%,30%{opacity:1;transform:rotate(70deg)}37%{opacity:1;transform:rotate(0deg)}43%,100%{opacity:0;transform:translate(-10px,12px)}}
+@keyframes cl-beer-stream{0%,9%,36%,100%{opacity:0}12%,30%{opacity:1}}
+@keyframes cl-beer-mug{0%,37%{opacity:1;transform:translateY(0) rotate(0)}48%,63%{opacity:1;transform:translate(-5px,-33px) rotate(18deg)}69%,85%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(8px)}}
+@keyframes cl-beer-fill{0%{transform:scaleY(.18)}30%,44%{transform:scaleY(1)}63%,100%{transform:scaleY(.08)}}
+@keyframes cl-beer-foam{0%,11%{opacity:0}24%,47%{opacity:1}63%,100%{opacity:0}}
+@keyframes cl-beer-eyes{0%,41%,67%,100%{opacity:1}44%,64%{opacity:0}}
+@keyframes cl-beer-closed{0%,41%,69%,100%{opacity:0}44%,65%{opacity:1}}
+@keyframes cl-hic-mouth{0%,67%,84%,100%{opacity:0}69%,79%{opacity:1}}
+@keyframes cl-mouth-beer{0%,66%,85%,100%{opacity:1}69%,83%{opacity:0}}
+@keyframes cl-beer-body{0%,63%,100%{transform:translateY(0)}70%{transform:translateY(-8px) rotate(-5deg)}74%{transform:translateY(1px)}78%{transform:translateY(-2px)}82%{transform:translateY(0)}}
+@keyframes cl-hic-bubble{0%{opacity:0;transform:translate(0,0) scale(.35)}15%{opacity:1}70%{opacity:.8}100%{opacity:0;transform:translate(43px,-46px) scale(1.25)}}
+@media(prefers-reduced-motion:reduce){#cards-launch *,#cards-launch *::before,#cards-launch *::after{animation:none!important;transition:none!important}.cl-stage[data-action=beer] .cl-beer-closed,.cl-stage[data-action=beer] .cl-beer-hic,.cl-stage[data-action=beer] .cl-beer-bubbles{display:none}}
+
+
+@media(max-width:420px){body.cards-companion #home .brandbar .logo{display:none}body.cards-companion #home .brandbar .wordmark{font-size:25px}}
+#cs-link{overflow-wrap:anywhere;color:var(--ink);font-size:13px}

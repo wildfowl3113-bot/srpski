@@ -14,7 +14,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-he
 :focus-visible{outline:3px solid #0a6ea8;outline-offset:2px}
 h1,h2,h3,p{margin:0}h1{font-size:28px;line-height:1.1}h1:focus{outline:0}svg{display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style><script src="studio.js"></script></head><body>
+</style><link rel="stylesheet" href="cards-launch.css?v=1"><script src="studio.js"></script></head><body>
 <style>
 #home{height:100%;overflow-y:auto}
 .hero{padding:28px max(5vw,16px) 0;max-width:980px;margin:auto}.hero h1{font-size:clamp(34px,7vw,52px)}.hero p{max-width:52ch;margin-top:8px}
@@ -31,14 +31,14 @@ h1,h2,h3,p{margin:0}h1{font-size:28px;line-height:1.1}h1:focus{outline:0}svg{dis
 <div id="home"><div class="shell">
 <header class="brandbar">
 <div class="brand"><span class="logo" aria-hidden="true"><i></i></span><div><div class="wordmark">cards<b>.</b></div><div class="brandtext">Языки для реальной жизни</div></div></div>
-<div class="lang-nav"><span class="lang-tag"><span class="flag" aria-hidden="true"></span>Сербский</span><button class="scr"></button></div>
+<div class="lang-nav"><button id="cards-menu-back" aria-label="Вернуться в главное меню">Меню</button><span class="lang-tag"><span class="flag" aria-hidden="true"></span>Сербский</span><button class="scr"></button></div>
 </header>
 <div class="hero"><div class="hero-grid">
 <section class="welcome"><div class="w-copy"><div class="eyebrow"><span></span>Языки по сценам</div><h1>Сербский<br><strong>по сценам.</strong></h1><p>Слушай, запоминай, говори. Живые слова для учёбы и жизни в Сербии.</p><div class="acts"><button class="main" id="cont" disabled>Начать первый урок</button><button id="rev" hidden></button></div></div>
 <div class="hero-art" aria-hidden="true"><div class="artcard art1"></div><div class="artcard art2"></div><div class="artcard art3"><small>SR / RU</small><b>Dobar<br>dan!</b><span class="mini">Добрый день!</span><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></section>
 <section class="progress-box"><div><div class="section-label">Твой прогресс</div><div class="progress-n"><span id="progressCount">0</span><small> / 3000 слов</small></div><p id="stat">Загружаю сцены…</p><div class="meter"><i id="mt" style="width:0"></i></div></div><div class="course-meta"><span><b>300</b>сцен</span><span><b>600</b>уроков</span><span><b>5</b>слов за урок</span></div></section>
 </div>
-<section id="tr"><div><span class="training-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="12" height="18" rx="3" transform="rotate(-7 9 14)"/><rect x="17" y="10" width="12" height="18" rx="3" transform="rotate(8 23 19)"/><path d="m7 14 2 2 3-4m9 7 2 2 3-4"/></svg></span><span><h2>Тренировка</h2><p id="trs"></p></span></div><button id="trb" disabled>Играть</button><div id="trm" role="group" aria-label="Какие слова повторять"></div></section>
+<section id="tr"><div><span class="training-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="12" height="18" rx="3" transform="rotate(-7 9 14)"/><rect x="17" y="10" width="12" height="18" rx="3" transform="rotate(8 23 19)"/><path d="m7 14 2 2 3-4m9 7 2 2 3-4"/></svg></span><span><h2>Парочки</h2><p id="trs"></p></span></div><button id="trb" disabled>Играть</button><div id="trm" role="group" aria-label="Какие слова повторять"></div></section>
 </div>
 <div id="list"><div class="scene-toolbar"><h2>Сцены</h2><label class="level-select"><span class="sr-only">Уровень слов</span><select id="lv" aria-label="Уровень слов"></select><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></label></div><div id="li"></div><button id="sup">Поддержать проект</button><p class="cred">Рисунки: Cards Studio, часть исходной геометрии: <a href="https://github.com/microsoft/fluentui-emoji">Fluent Emoji</a>, © Microsoft, лицензия MIT. Голос: <a href="https://huggingface.co/adlinga/styletts2-76m-serbian">Serbian StyleTTS2</a>, © Viktor Skliznev, Apache 2.0, по записям из <a href="https://huggingface.co/datasets/daremc86/serbian_common_voice">набора daremc86</a>, CC BY 4.0. <a href="licenses.txt">Лицензии</a>.</p></div></div></div>
 <style>
@@ -232,6 +232,37 @@ main>p{font-size:15px;line-height:1.42;color:var(--soft)}
   <p id="invite-status" role="status" aria-live="polite" hidden></p>
   <a id="invite-link" href="https://wildfowl3113-bot.github.io/srpski/" hidden>https://wildfowl3113-bot.github.io/srpski/</a>
 </dialog>
+<section id="cards-about" hidden><div class="ca-shell"><div class="ca-top"><button class="ca-back" id="cards-about-back">Назад</button></div><h1>О проекте</h1><p>cards. Языки для реальной жизни.</p>
+<div class="ca-stats"><div class="ca-stat"><b id="ca-words">3 000</b><small>сербских слов</small></div><div class="ca-stat"><b id="ca-lessons">600</b><small>уроков</small></div><div class="ca-stat"><b id="ca-scenes">300</b><small>сцен</small></div><div class="ca-stat"><b>5</b><small>слов за урок</small></div></div>
+<div class="ca-card"><h2>Для жизни в Сербии</h2><p>Практические ситуации: дом, кафе, транспорт, покупки, общение и повседневные дела.</p></div>
+<div class="ca-card"><h2>От первых слов к 3 000</h2><p>Четыре ступени: первые 540 слов, до 1 000, до 2 000 и до 3 000. В каждой сцене — два урока по пять слов, с интерактивными заставками и повторением.</p></div>
+<div class="ca-card"><h2>Как устроено обучение</h2><ul><li>Иллюстрированные сцены и карточки.</li><li>Озвучка слов и примеров.</li><li>Выбор ответа, письмо, голосовой ввод (если поддерживается устройством), пары и фразы.</li><li>Сербская латиница и кириллица.</li><li>Интервальные повторения, тренировка и игра «Парочки».</li></ul></div>
+<div class="ca-card"><h2>Бесплатно для каждого</h2><p>Cards создаётся людьми для людей. Все уроки бесплатны. Открой Кардика, чтобы поделиться приложением или добровольно поддержать проект.</p></div>
+<div class="ca-card"><h2>Иллюстрации и озвучка</h2><p>Cards Studio; часть исходной геометрии — Fluent Emoji. Голос — Serbian StyleTTS2. <a href="licenses.txt" style="color:inherit">Лицензии</a>.</p></div></div></section><dialog id="cards-support-modal" aria-labelledby="cs-title"><div id="cs-heart" aria-hidden="true">♡</div><h2 id="cs-title">Поддержать проект</h2><p>Cards бесплатно. Данный курс строится людьми для людей и абсолютно бесплатный.</p><p>Помоги проекту: отправь ссылку тому, кому он действительно важен.</p><div class="cs-actions"><button id="cs-share" class="cs-primary">Поделиться</button><button id="cs-donate">Поддержать проект</button><ul class="pay" id="cs-pay" hidden></ul><button id="cs-close" class="cs-close">Продолжить обучение</button></div><p id="cs-status" role="status" hidden></p><a id="cs-link" href="https://wildfowl3113-bot.github.io/srpski/" hidden>https://wildfowl3113-bot.github.io/srpski/</a></dialog><div id="cards-launch"><div class="cl-stage" id="cl-stage" data-color="lime" aria-label="Главное меню Cards">
+<div id="cl-trail" class="cl-trail" aria-hidden="true"></div>
+<button class="cl-sign" id="cl-sign" type="button" aria-label="Открыть меню" aria-expanded="false">
+<div class="cl-deck" aria-hidden="true">
+<div class="cl-card" data-card="lime" data-pos="front"><span class="cl-corner">SR</span><div class="cl-card-content"><svg viewBox="0 0 48 48"><path d="M10 28V14a5 5 0 0 1 5-5h18a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5H24l-8 6v-6h-1a5 5 0 0 1-5-5Z"/><path d="M17 21h14"/></svg><b>Dobar<br>dan!</b></div></div>
+<div class="cl-card" data-card="pink" data-pos="right"><span class="cl-corner">SR</span><div class="cl-card-content"><svg viewBox="0 0 48 48"><path d="M24 39 8 23a9 9 0 0 1 16-9 9 9 0 0 1 16 9L24 39Z"/></svg><b>Hvala!</b></div></div>
+<div class="cl-card" data-card="violet" data-pos="left"><span class="cl-corner">SR</span><div class="cl-card-content"><svg viewBox="0 0 48 48"><path d="M8 17h27v13a9 9 0 0 1-9 9h-9a9 9 0 0 1-9-9V17ZM35 19h4a6 6 0 0 1 0 12h-4M15 11v-4m9 4V7"/></svg><b>Kafa</b></div></div>
+</div>
+<div class="cl-buddy" aria-hidden="true"><svg viewBox="0 0 220 220"><defs><linearGradient id="buddyBody" x1="0" y1="0" x2="1" y2="1"><stop style="stop-color:var(--buddy-light)"/><stop offset=".55" style="stop-color:var(--buddy)"/><stop offset="1" style="stop-color:var(--buddy-dark)"/></linearGradient><linearGradient id="buddyRear" x1="0" y1="0" x2="1" y2="1"><stop style="stop-color:var(--buddy-back)"/><stop offset="1" style="stop-color:var(--buddy-back)"/></linearGradient></defs>
+<g class="cl-rear"><rect x="35" y="46" width="117" height="140" rx="35" fill="url(#buddyRear)" stroke="#302b43" stroke-width="2.8" transform="rotate(-12 93 116)"/><path d="M47 75q-8 32 4 61" fill="none" stroke="#eee7ff" stroke-width="5" stroke-linecap="round" opacity=".6"/></g>
+<g class="cl-character-face"><path d="M79 33Q68 37 66 51L58 147Q55 178 82 185L134 194Q162 197 173 176L186 70Q189 41 163 35Z" fill="url(#buddyBody)" stroke="#302b43" stroke-width="3"/><path d="M147 35Q149 51 161 55L184 57Q188 43 163 35Z" style="fill:var(--buddy-light);stroke:var(--buddy-dark)" stroke-width="1.5"/><path d="M76 57q6-13 19-14" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".6"/><g class="cl-eye-shapes" fill="#302b43"><ellipse cx="109" cy="102" rx="7.6" ry="11"/><ellipse cx="145" cy="105" rx="7.6" ry="11"/><ellipse cx="110" cy="98" rx="2" ry="3" fill="#fff"/><ellipse cx="146" cy="101" rx="2" ry="3" fill="#fff"/></g><ellipse cx="98" cy="118" rx="8" ry="4" style="fill:var(--buddy-cheek)" opacity=".78"/><ellipse cx="154" cy="120" rx="8" ry="4" style="fill:var(--buddy-cheek)" opacity=".78"/><path class="cl-base-mouth" d="M118 126q10 10 20 2" fill="none" stroke="#302b43" stroke-width="3" stroke-linecap="round"/><path d="M59 134q-15-6-19 5m133 3q13-4 18-11" style="stroke:var(--buddy)" stroke-width="9" stroke-linecap="round" fill="none"/>
+<g class="cl-action cl-smile-action"><path d="M100 103q8-10 17 0M136 106q8-10 17 0" stroke="#302b43" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M111 124q17 9 34 1-3 23-18 23-14-1-16-24Z" fill="#302b43"/><path d="M117 128q11 5 22 0" stroke="#fff9ef" stroke-width="3.2" stroke-linecap="round" fill="none"/><ellipse cx="99" cy="119" rx="10" ry="5" style="fill:var(--buddy-cheek)"/><ellipse cx="155" cy="120" rx="10" ry="5" style="fill:var(--buddy-cheek)"/></g>
+<g class="cl-action cl-phone-action"><path d="M176 145q-10-5-8-24l4-16" stroke="#302b43" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M176 145q-10-5-8-24l4-16" stroke="var(--buddy)" stroke-width="9" stroke-linecap="round" fill="none"/><rect x="166" y="79" width="24" height="49" rx="6" transform="rotate(14 178 103)" fill="#4c5278" stroke="#302b43" stroke-width="3"/><rect x="170" y="84" width="15" height="31" rx="3" transform="rotate(14 178 103)" fill="#b5cbea"/><circle cx="173" cy="119" r="2.3" fill="#d7f56b"/><path d="M188 72q12 5 13 16m-7-25q17 7 18 22" stroke="#e9dfF8" stroke-width="3.5" stroke-linecap="round" fill="none"/></g>
+<g class="cl-action cl-smoke-action"><path d="M174 145q-9-17-21-18" stroke="#302b43" stroke-width="13" stroke-linecap="round" fill="none"/><path d="M174 145q-9-17-21-18" stroke="var(--buddy)" stroke-width="8" stroke-linecap="round" fill="none"/><g transform="rotate(-13 151 128)"><rect x="145" y="124" width="41" height="8" rx="2" fill="#f7f2e9" stroke="#302b43" stroke-width="2.4"/><rect x="145" y="124" width="11" height="8" rx="2" fill="#d5a875"/><rect x="181" y="124" width="5" height="8" rx="1" fill="#dd896b"/></g><g class="cl-smoke-wisp"><path d="M187 115q-12-10 0-18t0-17m7 20q8-13 0-20" stroke="#ded9e5" stroke-width="3.2" stroke-linecap="round" fill="none" opacity=".9"/></g></g>
+<g class="cl-action cl-beer-action"><path d="M58 148q-13-15-5-26" stroke="var(--buddy)" stroke-width="10" stroke-linecap="round" fill="none"/>
+<g class="cl-bottle"><path d="M56 97h10v20l10 12v31q0 5-5 5H50q-5 0-5-5v-31l11-12Z" fill="#6d9c78" stroke="#302b43" stroke-width="3"/><rect x="55" y="94" width="12" height="6" rx="1" fill="#f4e4bf" stroke="#302b43" stroke-width="2"/><rect x="48" y="136" width="25" height="15" rx="3" fill="#faf0d8" stroke="#627e6e" stroke-width="1.4"/></g><path class="cl-stream" d="M98 110Q120 122 126 149" stroke="#e4ae53" stroke-width="5" stroke-linecap="round" fill="none"/>
+<g class="cl-beer-mug"><path d="M109 148h43l-4 38q-18 8-36 0Z" fill="#f2ebe1" stroke="#302b43" stroke-width="3"/><path class="cl-beer-liquid" d="M112 160h37l-3 25q-16 6-32 0Z" fill="#e5ae52"/><path d="M151 154q17-3 17 10t-19 12" fill="none" stroke="#eae2d8" stroke-width="6" stroke-linecap="round"/><path d="M113 158q4 19 4 24" stroke="#fff1bc" stroke-width="3" stroke-linecap="round" fill="none"/><path class="cl-beer-foam" d="M109 150q-7-5 0-11 7-6 14 0 9-8 15-1 13-6 16 6 2 6-5 8Z" fill="#fffbeb" stroke="#302b43" stroke-width="2.3"/></g>
+<g class="cl-beer-closed"><path d="M100 103q9 8 17 0m19 3q9 8 17 0" stroke="#302b43" stroke-width="4" stroke-linecap="round" fill="none"/></g>
+<g class="cl-beer-hic"><ellipse cx="130" cy="130" rx="7" ry="8" fill="#302b43"/></g>
+<g class="cl-beer-bubbles" fill="#f5edff" stroke="#a997ec" stroke-width="1.3"><circle class="cl-hic-bubble" cx="137" cy="124" r="5"/><circle class="cl-hic-bubble" cx="145" cy="119" r="7"/><circle class="cl-hic-bubble" cx="150" cy="113" r="4"/><circle class="cl-hic-bubble" cx="156" cy="107" r="6"/></g></g>
+<g class="cl-action cl-sleep-action"><path d="M100 104q9 8 17 0m19 3q9 8 17 0" stroke="#302b43" stroke-width="4" stroke-linecap="round" fill="none"/><ellipse cx="128" cy="129" rx="6" ry="5" fill="#302b43"/><g class="cl-z" fill="#ede2ff" font-weight="800" font-family="Rubik, sans-serif"><text x="178" y="74" font-size="18">z</text><text x="190" y="57" font-size="23">Z</text></g></g>
+</g></svg></div>
+</button>
+<div class="cl-menu" id="cl-menu" inert aria-hidden="true"><div class="cl-menu-brand">cards<b>.</b></div><button class="cl-primary" id="cl-course" data-destination="course">Начать обучение</button><button data-destination="training">Тренировка</button><button data-destination="pairs">Парочки</button><button class="cl-tertiary" data-destination="about">О проекте</button></div>
+</div></div><script src="cards-launch.js?v=1"></script>
 <script>const PAK={"300":[0,0,338517],"301":[1,0,344157],"302":[2,0,323757],"303":[3,0,348117],"304":[4,0,348957],"305":[5,0,347637],"306":[6,0,344037],"307":[7,0,347757],"308":[8,0,349557],"309":[9,0,356157],"310":[10,0,332517],"311":[11,0,346677],"312":[12,0,358917],"313":[13,0,346677],"314":[14,0,301677],"315":[15,0,320997],"316":[16,0,282957],"317":[17,0,286797],"318":[18,0,333237],"319":[19,0,291837],"320":[20,0,297237],"321":[21,0,279117],"322":[22,0,306597],"323":[23,0,292077],"324":[24,0,312477],"325":[25,0,297117],"326":[26,0,317277],"327":[27,0,292797],"328":[28,0,300957],"329":[29,0,304317],"330":[30,0,298917],"331":[31,0,286797],"332":[32,0,293997],"333":[33,0,296277],"334":[34,0,300237],"335":[35,0,305757],"336":[36,0,298917],"337":[37,0,296517],"338":[38,0,308157],"339":[39,0,303357],"340":[40,0,305037],"341":[41,0,311757],"342":[42,0,315717],"343":[43,0,302277],"344":[44,0,297357],"345":[45,0,303837],"346":[46,0,294597],"347":[47,0,304917],"348":[48,0,304677],"349":[49,0,314397],"350":[50,0,294237],"351":[51,0,303477],"352":[52,0,297117],"353":[53,0,314037],"354":[54,0,317277],"355":[55,0,303117],"356":[56,0,317637],"357":[57,0,293397],"358":[58,0,298797],"359":[59,0,321717],"360":[60,0,309957],"361":[61,0,313077],"362":[62,0,315957],"363":[63,0,307797],"364":[64,0,284397],"365":[65,0,312837],"366":[66,0,307077],"367":[67,0,300357],"368":[68,0,307557],"369":[69,0,304077],"370":[70,0,311877],"371":[71,0,303717],"372":[72,0,303957],"373":[73,0,314157],"374":[74,0,296997]},PB={},pak=n=>PB[n]??=fetch(`golos-${String(n).padStart(2,"0")}.bin`).then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).catch(e=>{delete PB[n];throw e});
 {
 const $=s=>document.querySelector(s),M=$("#main"),N=$("#next"),G=$("#msg"),KEY="srpski-kurs-1",STEP=[1,3,7,16,35,70];
@@ -288,7 +319,7 @@ art=(s,ws)=>{const n=ws.length,D=n?[[62,172,92],[338,172,92]]:[[125,206,128],[27
 const LV=[[1,"Начало","первые 540"],[2,"До 1000","541–1000"],[3,"До 2000","1001–2000"],[4,"До 3000","2001–3000"]],
 known=()=>Object.keys(P.st).filter(w=>BY[w]),lvOf=l=>l.s.lv||1,
 pool=()=>P.trm=="k"?known().map(w=>BY[w]):P.trm?LES.filter(l=>lvOf(l)==P.trm).flatMap(l=>l.w):Object.values(BY);
-function home(){studioNav++;
+function home(){studioNav++;$("#cards-about").hidden=true;
  quiet();if(tts?.active())tts.stop().catch(()=>{});run=null;$("#app").classList.remove("train");$("#wrap").hidden=true;$("#home").hidden=false;
  const dn=l=>P.done[l.id],n=LES.filter(dn).length,d=due(),cur=P.lv||lvOf(LES.find(l=>!dn(l))||LES[0]),nx=LES.find(l=>!dn(l)&&lvOf(l)==cur)||LES.find(l=>!dn(l)),kn=known().length;
  if((P.trm=="k"&&kn<20)||(P.trm&&P.trm!="k"))P.trm=0;
@@ -300,7 +331,7 @@ function home(){studioNav++;
  $("#lv").innerHTML=LV.map(([v,t,c])=>`<option value="${v}"${v==cur?" selected":""}>${v==1?"Первые 540 слов":c+" слов"}</option>`).join("");
  let b="",h="";SC.forEach((s,i)=>{if((s.lv||1)!=cur)return;if(s.b!=b){h+=`${b?"</div>":""}<h2>${s.b}</h2><div class="scs">`;b=s.b}
  h+=`<section class="sc"><h3>${s.t}</h3><div class="ls">${[0,1].map(k=>`<button data-l="${i*2+k}" class="${P.done[s.id*2+k]?"done":""}" aria-label="${s.t}, часть ${k+1}${P.done[s.id*2+k]?", пройдена":""}">${P.done[s.id*2+k]?"✓ ":""}Часть ${k+1}</button>`).join("")}</div></section>`});
- $("#li").innerHTML=h+"</div>";
+ $("#li").innerHTML=h+"</div>";window.CardsLaunch?.progress(n>0||kn>0);window.CardsLaunch?.layout();
 }
 $("#lv").onchange=e=>{P.lv=+e.target.value;save();home();$("#lv").focus()};
 $("#trm").onclick=e=>{const b=e.target.closest("[data-m]");if(!b||b.disabled)return;P.trm=b.dataset.m=="k"?"k":+b.dataset.m;save();home();$(`#trm [data-m="${P.trm}"]`).focus()};
@@ -315,7 +346,7 @@ engines=()=>[...(dict?[[dict,{language:"sr"}]]:[]),...(SR?[[web]]:[]),...(dict?[
 NOVOICE="Здесь браузер не даёт микрофон. На телефоне включите сербскую клавиатуру и нажмите микрофон на ней, на компьютере откройте курс в Chrome.",
 keep=()=>{try{sessionStorage.setItem(KEY+"-run",JSON.stringify({l:run.l?run.l.n:-1,ws:run.ws,i:run.i,bad:[...run.bad],t:Date.now()}))}catch(e){}};
 function quiet(){$("#app").classList.remove("sup");stopMic();hush1();if(voice)speechSynthesis.cancel()}
-function open(steps,l,ws,at){for(const x of new Set([...(l?[...l.w.map(c=>c.w),l.s.f[l.k][0]?.[0]]:[]),...(ws||[])].map(w=>AUD[w]?.[0])))if(x!=null)load(x).catch(()=>{});run={steps,i:at?Math.min(at.i,steps.length-1):0,l,ws,bad:new Set(at?at.bad:[])};$("#home").hidden=true;$("#wrap").hidden=false;show()}
+function open(steps,l,ws,at){$("#cards-about").hidden=true;for(const x of new Set([...(l?[...l.w.map(c=>c.w),l.s.f[l.k][0]?.[0]]:[]),...(ws||[])].map(w=>AUD[w]?.[0])))if(x!=null)load(x).catch(()=>{});run={steps,i:at?Math.min(at.i,steps.length-1):0,l,ws,bad:new Set(at?at.bad:[])};$("#home").hidden=true;$("#wrap").hidden=false;show()}
 function show(){quiet();msg("");M.onclick=null;N.onclick=next;ready(true);run.steps[run.i]();M.scrollTop=0;$("#bar i").style.width=(run.i+1)/Math.max(1,run.steps.length)*100+"%";$("#step-count").textContent=`${run.i+1}/${run.steps.length}`;M.querySelector("h1")?.focus({preventScroll:true})}
 function next(){run.i++;run.i<run.steps.length?show():home()}
 async function lesson(l,at){
@@ -427,7 +458,38 @@ function support(go,skip,expanded=false){
  u.onclick=async e=>{const c=e.target.closest("[data-c]");if(!c)return;const k=await copy(PAY[c.dataset.c][1],c.parentNode.querySelector("code"));u.querySelectorAll("[data-c]").forEach(x=>{x.textContent="Скопировать";x.classList.remove("ok")});c.textContent=k?"Скопировано":"Выделено: скопируйте вручную";c.classList.toggle("ok",k)};
  ready(true,skip);N.onclick=go;M.scrollTop=0;M.querySelector("h1").focus({preventScroll:true});if(expanded)b.click();
 }
-$("#sup").onclick=()=>support(home,"К сценам");
+$("#sup").onclick=cardsSupportPopup;
+function cardsSupportPopup(){
+ const d=$("#cards-support-modal"),pay=$("#cs-pay"),status=$("#cs-status"),link=$("#cs-link"),donate=$("#cs-donate");
+ if(d.open)return;
+ // Do not rebuild the current lesson or change its progress.
+ stopMic();hush1();if(voice)speechSynthesis.cancel();if(tts?.active())tts.stop().catch(()=>{});
+ status.hidden=true;link.hidden=true;pay.hidden=true;donate.hidden=false;
+ pay.innerHTML=PAY.map(([t,v,s,n],i)=>i==2&&/tgWebApp/.test(location.hash+location.search)?"":`<li><b>${t}</b><code>${s||v}</code>${n?`<small>${n}</small>`:""}<button data-c="${i}" aria-label="Скопировать: ${t}">Скопировать</button></li>`).join("");
+ donate.onclick=()=>{pay.hidden=false;donate.hidden=true;pay.querySelector("button")?.focus({preventScroll:true})};
+ pay.onclick=async e=>{const c=e.target.closest("[data-c]");if(!c)return;const k=await copy(PAY[c.dataset.c][1],c.parentNode.querySelector("code"));pay.querySelectorAll("[data-c]").forEach(x=>{x.textContent="Скопировать";x.classList.remove("ok")});c.textContent=k?"Скопировано":"Выделено: скопируйте вручную";c.classList.toggle("ok",k)};
+ $("#cs-share").onclick=async()=>{try{if(navigator.share){try{await navigator.share({title:"Cards — Сербский по сценам",text:"Бесплатный курс сербского языка: слова, сцены и тренировки.",url:SHARE_URL});status.textContent="Спасибо, что помогаешь проекту!";status.hidden=false;return}catch(e){if(e?.name==="AbortError")return}}
+ link.hidden=false;const ok=await copy(SHARE_URL,link);status.textContent=ok?"Ссылка скопирована. Отправь её другу.":"Скопируй ссылку вручную и отправь другу.";status.hidden=false;link.hidden=ok}catch(e){link.hidden=false}};
+ $("#cs-close").onclick=()=>d.close();d.showModal();$("#cs-share").focus({preventScroll:true});
+}
+function cardsAbout(){studioNav++;quiet();if(tts?.active())tts.stop().catch(()=>{});run=null;$("#home").hidden=true;$("#wrap").hidden=true;$("#cards-about").hidden=false;$("#ca-words").textContent=Object.keys(BY).length.toLocaleString("ru-RU");$("#ca-lessons").textContent=LES.length.toLocaleString("ru-RU");$("#ca-scenes").textContent=SC.length.toLocaleString("ru-RU");$("#cards-about").scrollTop=0;window.CardsLaunch?.layout();$("#cards-about-back").focus({preventScroll:true})}
+function cardsTraining(){
+ // Use the real built-in review. If nothing is due, voluntary review is available on the learned words, or the first five as a beginner practice.
+ const ws=due().slice(0,12),words=ws.length?ws:known().length?shuf(known()).slice(0,12):LES[0]?.w.map(c=>c.w)||[];
+ if(!words.length)return home();
+ return ws.length?review():review({ws:words,i:0,bad:[]});
+}
+function cardsNavigate(name){
+ $("#cards-about").hidden=true;
+ if(name==="about")return cardsAbout();
+ if(name==="course"){home();if(!$("#cont").disabled)$("#cont").click();return}
+ if(name==="training")return cardsTraining();
+ if(name==="pairs"){home();return train()}
+}
+$("#cards-menu-back").onclick=()=>window.CardsLaunch?.showMenu();
+$("#cards-about-back").onclick=()=>{home();window.CardsLaunch?.showMenu()};
+window.CardsLaunch?.configure({navigate:cardsNavigate,support:cardsSupportPopup});
+
 // видимая высота: клавиатура и окно Telegram не должны закрывать нижнюю кнопку
 const VV=window.visualViewport;
 function fit(){if(VV&&VV.scale>1.01)return;const t=window.Telegram?.WebApp,a=[VV?.height,innerHeight,t?.initData!=null&&t.platform!="unknown"?t.viewportStableHeight:0].filter(x=>x>200),h=Math.min(...a);
@@ -444,7 +506,7 @@ async function train(){
  stat=()=>$("#tst").textContent=`Собрано пар: ${won}${miss?`, ошибок: ${miss}`:""}`,
  put2=(s,k,c)=>{const e=M.querySelector(`#tg [data-s="${s}"][data-k="${k}"]`);e.outerHTML=cell(c,s,k,true)};
  L=draw(5);R=shuf(L);if(STUDIO)await STUDIO.prepare(L);if(nav!==studioNav)return;
- M.innerHTML=head("Тренировка")+`<p id="tst" role="status"></p><div id="tg">${L.map((c,k)=>cell(c,"l",k)+cell(R[k],"r",k)).join("")}</div>`;stat();M.onclick=null;M.scrollTop=0;M.querySelector("h1").focus({preventScroll:true});
+ M.innerHTML=head("Парочки")+`<p id="tst" role="status"></p><div id="tg">${L.map((c,k)=>cell(c,"l",k)+cell(R[k],"r",k)).join("")}</div>`;stat();M.onclick=null;M.scrollTop=0;M.querySelector("h1").focus({preventScroll:true});
  const refill=async()=>{const box=$("#tg"),t=draw(gone.length),q=shuf(t),li=[],ri=[];if(STUDIO)await STUDIO.prepare(t);if($("#tg")!==box||nav!==studioNav)return;L.forEach((c,k)=>gone.includes(c)&&li.push(k));R.forEach((c,k)=>gone.includes(c)&&ri.push(k));gone=[];
   li.forEach((k,i)=>{L[k]=t[i];put2("l",k,t[i])});ri.forEach((k,i)=>{R[k]=q[i];put2("r",k,q[i])});lock=false};
  $("#tg").onclick=e=>{const b=e.target.closest("button");if(!b||lock||b.classList.contains("ok"))return;M.querySelectorAll("#tg .no").forEach(x=>x.classList.remove("no"));
@@ -462,8 +524,8 @@ if(voice)speechSynthesis.getVoices();
 window.claude?.use?.("tts").then(async t=>{if(!t)return;tl=await t.languages?.().catch(()=>[])||[];tts=t}).catch(()=>{});
 window.claude?.use?.("dictation").then(d=>{if(!d)return;dict=d;fails=0;d.onPartial(e=>e.text&&heard?.(e.text,false));d.onFinal(e=>heard?.(e.text,true));d.onState(e=>drawMic(e.state))}).catch(()=>{});
 script();
-Promise.all(["scenes.json","icons.json","audio.json"].map(f=>fetch(f).then(r=>{if(!r.ok)throw r.status;return r.json()}))).then(([s,i,au])=>{AUD=Object.fromEntries(au.map(x=>[x[0],x.slice(1)]));SC=s;IC=Object.fromEntries(i);STUDIO=window.CardsStudio?.create(IC,SC)||null;SC.forEach((x,j)=>{x.w.forEach(c=>BY[c.w]=c);for(const k of[0,1])LES.push({n:j*2+k,id:x.id*2+k,s:x,k,w:x.w.slice(k*5,k*5+5)})});home();
-let a=null;try{a=JSON.parse(sessionStorage.getItem(KEY+"-run"));sessionStorage.removeItem(KEY+"-run")}catch(e){}if(a&&Date.now()-a.t<12e4&&Array.isArray(a.ws)&&a.ws.every(w=>BY[w]))a.l<0?review(a):LES[a.l]&&lesson(LES[a.l],a)}).catch(()=>{$("#stat").textContent="Не удалось загрузить сцены. Обновите страницу."});
+Promise.all(["scenes.json","icons.json","audio.json"].map(f=>fetch(f).then(r=>{if(!r.ok)throw r.status;return r.json()}))).then(([s,i,au])=>{AUD=Object.fromEntries(au.map(x=>[x[0],x.slice(1)]));SC=s;IC=Object.fromEntries(i);STUDIO=window.CardsStudio?.create(IC,SC)||null;SC.forEach((x,j)=>{x.w.forEach(c=>BY[c.w]=c);for(const k of[0,1])LES.push({n:j*2+k,id:x.id*2+k,s:x,k,w:x.w.slice(k*5,k*5+5)})});home();window.CardsLaunch?.ready();
+let a=null;try{a=JSON.parse(sessionStorage.getItem(KEY+"-run"));sessionStorage.removeItem(KEY+"-run")}catch(e){}if(a&&Date.now()-a.t<12e4&&Array.isArray(a.ws)&&a.ws.every(w=>BY[w])){window.CardsLaunch?.resume();a.l<0?review(a):LES[a.l]&&lesson(LES[a.l],a)}}).catch(()=>{$("#stat").textContent="Не удалось загрузить сцены. Обновите страницу.";window.CardsLaunch?.failed()});
 }</script><script>
 if(/tgWebApp/.test(location.hash+location.search)){const pe=n=>{try{window.TelegramWebviewProxy?.postEvent(n,"{}")}catch{}};pe("web_app_ready");pe("web_app_expand");const t=document.createElement("script");t.src="https://telegram.org/js/telegram-web-app.js";t.async=true;t.onload=()=>{const w=window.Telegram?.WebApp;if(!w)return;w.ready();w.expand();if(w.isVersionAtLeast?.("7.7"))w.disableVerticalSwipes();w.onEvent("viewportChanged",e=>e.isStateStable&&window.fitApp?.());window.fitApp?.()};document.head.append(t)}
 </script>
