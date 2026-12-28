@@ -14,7 +14,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-he
 :focus-visible{outline:3px solid #0a6ea8;outline-offset:2px}
 h1,h2,h3,p{margin:0}h1{font-size:28px;line-height:1.1}h1:focus{outline:0}svg{display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+</style><script src="studio.js"></script></head><body>
 <style>
 #home{height:100%;overflow-y:auto}
 .hero{padding:28px max(5vw,16px) 0;max-width:980px;margin:auto}.hero h1{font-size:clamp(34px,7vw,52px)}.hero p{max-width:52ch;margin-top:8px}
@@ -40,7 +40,7 @@ h1,h2,h3,p{margin:0}h1{font-size:28px;line-height:1.1}h1:focus{outline:0}svg{dis
 </div>
 <section id="tr"><div><span class="training-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="12" height="18" rx="3" transform="rotate(-7 9 14)"/><rect x="17" y="10" width="12" height="18" rx="3" transform="rotate(8 23 19)"/><path d="m7 14 2 2 3-4m9 7 2 2 3-4"/></svg></span><span><h2>Тренировка</h2><p id="trs"></p></span></div><button id="trb" disabled>Играть</button><div id="trm" role="group" aria-label="Какие слова повторять"></div></section>
 </div>
-<div id="list"><div class="scene-toolbar"><h2>Сцены</h2><label class="level-select"><span class="sr-only">Уровень слов</span><select id="lv" aria-label="Уровень слов"></select><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></label></div><div id="li"></div><button id="sup">Поддержать проект</button><p class="cred">Рисунки: <a href="https://github.com/microsoft/fluentui-emoji">Fluent Emoji</a>, © Microsoft, лицензия MIT. Голос: <a href="https://huggingface.co/adlinga/styletts2-76m-serbian">Serbian StyleTTS2</a>, © Viktor Skliznev, Apache 2.0, по записям из <a href="https://huggingface.co/datasets/daremc86/serbian_common_voice">набора daremc86</a>, CC BY 4.0. <a href="licenses.txt">Лицензии</a>.</p></div></div></div>
+<div id="list"><div class="scene-toolbar"><h2>Сцены</h2><label class="level-select"><span class="sr-only">Уровень слов</span><select id="lv" aria-label="Уровень слов"></select><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></label></div><div id="li"></div><button id="sup">Поддержать проект</button><p class="cred">Рисунки: Cards Studio, часть исходной геометрии: <a href="https://github.com/microsoft/fluentui-emoji">Fluent Emoji</a>, © Microsoft, лицензия MIT. Голос: <a href="https://huggingface.co/adlinga/styletts2-76m-serbian">Serbian StyleTTS2</a>, © Viktor Skliznev, Apache 2.0, по записям из <a href="https://huggingface.co/datasets/daremc86/serbian_common_voice">набора daremc86</a>, CC BY 4.0. <a href="licenses.txt">Лицензии</a>.</p></div></div></div>
 <style>
 #wrap{height:100%;display:flex;justify-content:center}#app{width:100%;max-width:460px;background:var(--app);display:flex;flex-direction:column}
 @media(min-width:620px) and (min-height:700px){#wrap{padding:20px 0}#app{max-height:820px;border-radius:26px;overflow:hidden}}
@@ -223,7 +223,7 @@ main>p{font-size:15px;line-height:1.42;color:var(--soft)}
 <script>const PAK={"300":[0,0,338517],"301":[1,0,344157],"302":[2,0,323757],"303":[3,0,348117],"304":[4,0,348957],"305":[5,0,347637],"306":[6,0,344037],"307":[7,0,347757],"308":[8,0,349557],"309":[9,0,356157],"310":[10,0,332517],"311":[11,0,346677],"312":[12,0,358917],"313":[13,0,346677],"314":[14,0,301677],"315":[15,0,320997],"316":[16,0,282957],"317":[17,0,286797],"318":[18,0,333237],"319":[19,0,291837],"320":[20,0,297237],"321":[21,0,279117],"322":[22,0,306597],"323":[23,0,292077],"324":[24,0,312477],"325":[25,0,297117],"326":[26,0,317277],"327":[27,0,292797],"328":[28,0,300957],"329":[29,0,304317],"330":[30,0,298917],"331":[31,0,286797],"332":[32,0,293997],"333":[33,0,296277],"334":[34,0,300237],"335":[35,0,305757],"336":[36,0,298917],"337":[37,0,296517],"338":[38,0,308157],"339":[39,0,303357],"340":[40,0,305037],"341":[41,0,311757],"342":[42,0,315717],"343":[43,0,302277],"344":[44,0,297357],"345":[45,0,303837],"346":[46,0,294597],"347":[47,0,304917],"348":[48,0,304677],"349":[49,0,314397],"350":[50,0,294237],"351":[51,0,303477],"352":[52,0,297117],"353":[53,0,314037],"354":[54,0,317277],"355":[55,0,303117],"356":[56,0,317637],"357":[57,0,293397],"358":[58,0,298797],"359":[59,0,321717],"360":[60,0,309957],"361":[61,0,313077],"362":[62,0,315957],"363":[63,0,307797],"364":[64,0,284397],"365":[65,0,312837],"366":[66,0,307077],"367":[67,0,300357],"368":[68,0,307557],"369":[69,0,304077],"370":[70,0,311877],"371":[71,0,303717],"372":[72,0,303957],"373":[73,0,314157],"374":[74,0,296997]},PB={},pak=n=>PB[n]??=fetch(`golos-${String(n).padStart(2,"0")}.bin`).then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).catch(e=>{delete PB[n];throw e});
 {
 const $=s=>document.querySelector(s),M=$("#main"),N=$("#next"),G=$("#msg"),KEY="srpski-kurs-1",STEP=[1,3,7,16,35,70];
-let SC=[],IC={},SCENE_ART={},LES=[],BY={},P={done:{},st:{},cyr:false},run=null,tts=null,tl=[],dict=null,fails=0,heard=null,base="",SY={},AUD={},CLIP={},AC=null,src=null,el=null,turn=0,devBad=false,ctxBad=false;
+let STUDIO=null,studioNav=0,SC=[],IC={},SCENE_ART={},LES=[],BY={},P={done:{},st:{},cyr:false},run=null,tts=null,tl=[],dict=null,fails=0,heard=null,base="",SY={},AUD={},CLIP={},AC=null,src=null,el=null,turn=0,devBad=false,ctxBad=false;
 try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.done&&x.st)P=x}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}},
 day=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)},
@@ -276,7 +276,7 @@ art=(s,ws)=>{const n=ws.length,D=n?[[62,172,92],[338,172,92]]:[[125,206,128],[27
 const LV=[[1,"Начало","первые 540"],[2,"До 1000","541–1000"],[3,"До 2000","1001–2000"],[4,"До 3000","2001–3000"]],
 known=()=>Object.keys(P.st).filter(w=>BY[w]),lvOf=l=>l.s.lv||1,
 pool=()=>P.trm=="k"?known().map(w=>BY[w]):P.trm?LES.filter(l=>lvOf(l)==P.trm).flatMap(l=>l.w):Object.values(BY);
-function home(){
+function home(){studioNav++;
  quiet();if(tts?.active())tts.stop().catch(()=>{});run=null;$("#app").classList.remove("train");$("#wrap").hidden=true;$("#home").hidden=false;
  const dn=l=>P.done[l.id],n=LES.filter(dn).length,d=due(),cur=P.lv||lvOf(LES.find(l=>!dn(l))||LES[0]),nx=LES.find(l=>!dn(l)&&lvOf(l)==cur)||LES.find(l=>!dn(l)),kn=known().length;
  if((P.trm=="k"&&kn<20)||(P.trm&&P.trm!="k"))P.trm=0;
@@ -306,20 +306,21 @@ function quiet(){$("#app").classList.remove("sup");stopMic();hush1();if(voice)sp
 function open(steps,l,ws,at){for(const x of new Set([...(l?[...l.w.map(c=>c.w),l.s.f[l.k][0]?.[0]]:[]),...(ws||[])].map(w=>AUD[w]?.[0])))if(x!=null)load(x).catch(()=>{});run={steps,i:at?Math.min(at.i,steps.length-1):0,l,ws,bad:new Set(at?at.bad:[])};$("#home").hidden=true;$("#wrap").hidden=false;show()}
 function show(){quiet();msg("");M.onclick=null;N.onclick=next;ready(true);run.steps[run.i]();M.scrollTop=0;$("#bar i").style.width=(run.i+1)/Math.max(1,run.steps.length)*100+"%";$("#step-count").textContent=`${run.i+1}/${run.steps.length}`;M.querySelector("h1")?.focus({preventScroll:true})}
 function next(){run.i++;run.i<run.steps.length?show():home()}
-function lesson(l,at){
+async function lesson(l,at){
+ const nav=++studioNav; if(STUDIO){await STUDIO.prepare([...l.w,...(at?at.ws:due().filter(w=>!l.w.some(c=>c.w==w)).slice(0,2))]);if(nav!==studioNav)return;STUDIO.preload(LES[l.n+1]?.s)}
  const old=(at?at.ws:due().filter(w=>!l.w.some(c=>c.w==w)).slice(0,2)).map(w=>BY[w]),w=l.w,st=c=>()=>study(c,w.indexOf(c)+1),ch=c=>()=>choose(c);
  open([()=>sceneStep(l),...w.map(st),...(at?w:shuf(w)).map(ch),...(at?w:shuf(w)).map(c=>()=>write(c)),...old.map(c=>()=>write(c,true)),()=>pairs(l),...l.s.f[l.k].map(p=>()=>build(p)),()=>finish(l)],l,old.map(c=>c.w),at)}
-function review(at){const w=(at?at.ws:due().slice(0,12)).map(x=>BY[x]);open([...w.map(c=>()=>write(c,true)),()=>{M.innerHTML=head("Повторение закончено",run.bad.size?`Ещё раз сегодня: ${[...run.bad].map(z).join(", ")}`:"Без ошибок. Эти слова вернутся позже.");ready(true,"К сценам")}],null,w.map(c=>c.w),at)}
+async function review(at){const nav=++studioNav,w=(at?at.ws:due().slice(0,12)).map(x=>BY[x]);if(STUDIO)await STUDIO.prepare(w);if(nav!==studioNav)return;open([...w.map(c=>()=>write(c,true)),()=>{M.innerHTML=head("Повторение закончено",run.bad.size?`Ещё раз сегодня: ${[...run.bad].map(z).join(", ")}`:"Без ошибок. Эти слова вернутся позже.");ready(true,"К сценам")}],null,w.map(c=>c.w),at)}
 
 function sceneStep(l){
- const candidate=SCENE_ART[`${l.s.id}:${l.k}`],custom=candidate&&typeof candidate.svg==="string"&&l.w.every(c=>Array.isArray(candidate.hotspots?.[c.w]))?candidate:null;
+ const candidate=STUDIO?.scene(l.s,l.k)||SCENE_ART[`${l.s.id}:${l.k}`],custom=candidate&&typeof candidate.svg==="string"&&l.w.every(c=>Array.isArray(candidate.hotspots?.[c.w]))?candidate:null;
  const pw=custom?l.w:l.w.filter(c=>c.i),fw=custom?[]:l.w.filter(c=>!c.i),seen=new Set(),n=pw.length;
  M.innerHTML=head(l.s.t,`Часть ${l.k+1} из 2. ${n?(fw.length?"Нажмите на предметы и слова под картинкой":"Нажмите на предметы на картинке"):"Нажмите на слова под картинкой"}`)+`<div id="scene"${custom?' class="studio-scene"':''}>${custom?custom.svg:art(l.s,pw)}${pw.map((c,k)=>{const [x,y]=custom?custom.hotspots[c.w]:[slot(n,k),k%2?146:170];return`<button class="dot" data-w="${esc(c.w)}" style="left:${x/4}%;top:${y/2.5}%" aria-label="Открыть слово"><span>+</span></button>`}).join("")}</div><div class="chips">${fw.map(c=>`<button class="chip" data-w="${esc(c.w)}">${sm(c)}<span>${z(c.w)}</span></button>`).join("")}</div><div class="found"></div>`;
  ready(false,"Открыто 0 из 5");
  M.onclick=e=>{const b=e.target.closest("[data-w]");if(!b)return;const w=b.dataset.w,c=BY[w];say(w);if(seen.has(w))return;seen.add(w);b.classList.add("on");if(custom||c.i){b.innerHTML=custom?`<span>✓</span>`:`<span>${z(w)}</span>`;b.setAttribute("aria-label",w);M.querySelector(".found").insertAdjacentHTML("beforeend",`<div><b>${z(w)}</b> – ${c.ru}</div>`)}else b.insertAdjacentHTML("beforeend",`<small>${c.ru}</small>`);seen.size<5?ready(false,`Открыто ${seen.size} из 5`):ready(true,"Учить слова")};
 }
 const drawMic=st=>{const m=$("#mic");if(!m)return;const on=!!st&&st!="idle";m.setAttribute("aria-pressed",on);m.setAttribute("aria-label",on?"Остановить запись":"Ответить голосом");const f=$("#ans");if(f)f.placeholder=st=="listening"?"Говорите…":"По-сербски"};
-const sm=c=>c.i?ic(c.i):im(c)?`<img src="${im(c)}" alt="">`:c.x?`<span class="xs">${c.x.map(ic).join("")}</span>`:"",sceneOf=c=>SC.find(s=>s.w.includes(c)),im=c=>SY[c.m]||SY[c.a],picOf=c=>c.i?`<div class="pic">${ic(c.i)}</div>`:im(c)?`<div class="pic mm${c.a?" ar":""}"><img src="${im(c)}" alt=""></div>`:c.x?`<div class="pic xx">${c.x.map(ic).join("")}</div>`:`<div class="pic w">${art(sceneOf(c),[])}</div>`,
+const sm=c=>STUDIO?.word(c)|| (c.i?ic(c.i):im(c)?`<img src="${im(c)}" alt="">`:c.x?`<span class="xs">${c.x.map(ic).join("")}</span>`:""),sceneOf=c=>SC.find(s=>s.w.includes(c)),im=c=>SY[c.m]||SY[c.a],picOf=c=>{const w=STUDIO?.word(c);return w?`<div class="pic">${w}</div>`:c.i?`<div class="pic">${ic(c.i)}</div>`:im(c)?`<div class="pic mm${c.a?" ar":""}"><img src="${im(c)}" alt=""></div>`:c.x?`<div class="pic xx">${c.x.map(ic).join("")}</div>`:`<div class="pic w">${art(sceneOf(c),[])}</div>`},
 word=c=>`<div class="row"><div><div class="word">${z(c.w)}</div><div class="oth" lang="sr" data-o="${esc(c.w)}"></div></div>${sayBtn(c.w)}</div>`;
 function study(c,k){M.innerHTML=head(`Новое слово ${k} из 5`,"Послушайте и повторите вслух")+`<div class="card">${picOf(c)}${word(c)}<div class="ru">${c.ru}</div>${c.n?`<div class="trap">${note(c.n)}</div>`:""}</div>`;script();ready(true,"Запомнил");say(c.w,true)}
 function choose(c){
@@ -389,7 +390,8 @@ const VV=window.visualViewport;
 function fit(){if(VV&&VV.scale>1.01)return;const t=window.Telegram?.WebApp,a=[VV?.height,innerHeight,t?.initData!=null&&t.platform!="unknown"?t.viewportStableHeight:0].filter(x=>x>200),h=Math.min(...a);
  document.documentElement.style.setProperty("--vh",h+"px");document.body.classList.toggle("kb",!!VV&&innerHeight-VV.height>120);if(VV?.offsetTop)scrollTo(0,0)}
 window.fitApp=fit;VV?.addEventListener("resize",fit);addEventListener("resize",fit);fit();
-function train(){
+async function train(){
+ const nav=++studioNav;
  $("#step-count").textContent="";quiet();if(tts?.active())tts.stop().catch(()=>{});run=null;msg("");$("#home").hidden=true;$("#wrap").hidden=false;$("#app").classList.add("train");
  const ALL=pool(),same=(a,b)=>a.ru==b.ru||vars(a).some(v=>vars(b).includes(v));let bag=[],again=[],L=[],R=[],a=null,won=0,miss=0,gone=[],lock=false;
  const on=()=>L.filter(c=>c&&!gone.includes(c)),
@@ -398,9 +400,9 @@ function train(){
  cell=(c,s,k,nw)=>`<button data-s="${s}" data-k="${k}" class="${nw?"new":""}">${s=="r"?sm(c)+`<span${c.ru.split(/[ ,;]+/).some(w=>w.length>10)&&c.x?" class=\"ll\"":c.ru.length>(c.x?14:24)?" class=\"lg\"":""}>${c.ru}</span>`:z(c.w)}</button>`,
  stat=()=>$("#tst").textContent=`Собрано пар: ${won}${miss?`, ошибок: ${miss}`:""}`,
  put2=(s,k,c)=>{const e=M.querySelector(`#tg [data-s="${s}"][data-k="${k}"]`);e.outerHTML=cell(c,s,k,true)};
- L=draw(5);R=shuf(L);
+ L=draw(5);R=shuf(L);if(STUDIO)await STUDIO.prepare(L);if(nav!==studioNav)return;
  M.innerHTML=head("Тренировка")+`<p id="tst" role="status"></p><div id="tg">${L.map((c,k)=>cell(c,"l",k)+cell(R[k],"r",k)).join("")}</div>`;stat();M.onclick=null;M.scrollTop=0;M.querySelector("h1").focus({preventScroll:true});
- const refill=()=>{const t=draw(gone.length),q=shuf(t),li=[],ri=[];L.forEach((c,k)=>gone.includes(c)&&li.push(k));R.forEach((c,k)=>gone.includes(c)&&ri.push(k));gone=[];
+ const refill=async()=>{const box=$("#tg"),t=draw(gone.length),q=shuf(t),li=[],ri=[];if(STUDIO)await STUDIO.prepare(t);if($("#tg")!==box||nav!==studioNav)return;L.forEach((c,k)=>gone.includes(c)&&li.push(k));R.forEach((c,k)=>gone.includes(c)&&ri.push(k));gone=[];
   li.forEach((k,i)=>{L[k]=t[i];put2("l",k,t[i])});ri.forEach((k,i)=>{R[k]=q[i];put2("r",k,q[i])});lock=false};
  $("#tg").onclick=e=>{const b=e.target.closest("button");if(!b||lock||b.classList.contains("ok"))return;M.querySelectorAll("#tg .no").forEach(x=>x.classList.remove("no"));
   if(!a||a.dataset.s==b.dataset.s){a?.classList.remove("sel");a=a==b?null:b;a?.classList.add("sel");return}
@@ -417,9 +419,7 @@ if(voice)speechSynthesis.getVoices();
 window.claude?.use?.("tts").then(async t=>{if(!t)return;tl=await t.languages?.().catch(()=>[])||[];tts=t}).catch(()=>{});
 window.claude?.use?.("dictation").then(d=>{if(!d)return;dict=d;fails=0;d.onPartial(e=>e.text&&heard?.(e.text,false));d.onFinal(e=>heard?.(e.text,true));d.onState(e=>drawMic(e.state))}).catch(()=>{});
 script();
-const illustrationLoad=fetch("illustrations.json").then(r=>r.ok?r.json():null).catch(()=>null);
-const sceneIllustrationLoad=fetch("scene-illustrations.json").then(r=>r.ok?r.json():null).catch(()=>null);
-Promise.all([...["scenes.json","icons.json","audio.json"].map(f=>fetch(f).then(r=>{if(!r.ok)throw r.status;return r.json()})),illustrationLoad,sceneIllustrationLoad]).then(([s,i,au,illustrations,sceneArt])=>{SCENE_ART=sceneArt?.scenes||{};AUD=Object.fromEntries(au.map(x=>[x[0],x.slice(1)]));SC=s;IC=Object.fromEntries(i);if(illustrations?.concepts&&illustrations?.languages?.sr){for(const [id,a] of Object.entries(illustrations.concepts)){if(typeof a.svg==="string")IC["cards-art:"+id]=a.svg}for(const scene of SC)for(const c of scene.w){const id=illustrations.languages.sr[c.w],key="cards-art:"+id;if(id&&IC[key]){c.i=key;delete c.x}}}SC.forEach((x,j)=>{x.w.forEach(c=>BY[c.w]=c);for(const k of[0,1])LES.push({n:j*2+k,id:x.id*2+k,s:x,k,w:x.w.slice(k*5,k*5+5)})});home();
+Promise.all(["scenes.json","icons.json","audio.json"].map(f=>fetch(f).then(r=>{if(!r.ok)throw r.status;return r.json()}))).then(([s,i,au])=>{AUD=Object.fromEntries(au.map(x=>[x[0],x.slice(1)]));SC=s;IC=Object.fromEntries(i);STUDIO=window.CardsStudio?.create(IC,SC)||null;SC.forEach((x,j)=>{x.w.forEach(c=>BY[c.w]=c);for(const k of[0,1])LES.push({n:j*2+k,id:x.id*2+k,s:x,k,w:x.w.slice(k*5,k*5+5)})});home();
 let a=null;try{a=JSON.parse(sessionStorage.getItem(KEY+"-run"));sessionStorage.removeItem(KEY+"-run")}catch(e){}if(a&&Date.now()-a.t<12e4&&Array.isArray(a.ws)&&a.ws.every(w=>BY[w]))a.l<0?review(a):LES[a.l]&&lesson(LES[a.l],a)}).catch(()=>{$("#stat").textContent="Не удалось загрузить сцены. Обновите страницу."});
 }</script><script>
 if(/tgWebApp/.test(location.hash+location.search)){const pe=n=>{try{window.TelegramWebviewProxy?.postEvent(n,"{}")}catch{}};pe("web_app_ready");pe("web_app_expand");const t=document.createElement("script");t.src="https://telegram.org/js/telegram-web-app.js";t.async=true;t.onload=()=>{const w=window.Telegram?.WebApp;if(!w)return;w.ready();w.expand();if(w.isVersionAtLeast?.("7.7"))w.disableVerticalSwipes();w.onEvent("viewportChanged",e=>e.isStateStable&&window.fitApp?.());window.fitApp?.()};document.head.append(t)}
