@@ -33,14 +33,12 @@ h1,h2,h3,p{margin:0}h1{font-size:28px;line-height:1.1}h1:focus{outline:0}svg{dis
 <div class="brand"><span class="logo" aria-hidden="true"><i></i></span><div><div class="wordmark">cards<b>.</b></div><div class="brandtext">Языки для реальной жизни</div></div></div>
 <div class="lang-nav"><button id="cards-menu-back" aria-label="Вернуться в главное меню">Меню</button><span class="lang-tag"><span class="flag" aria-hidden="true"></span>Сербский</span><button class="scr"></button></div>
 </header>
-<div class="hero"><div class="hero-grid">
-<section class="welcome"><div class="w-copy"><div class="eyebrow"><span></span>Языки по сценам</div><h1>Сербский<br><strong>по сценам.</strong></h1><p>Слушай, запоминай, говори. Живые слова для учёбы и жизни в Сербии.</p><div class="acts"><button class="main" id="cont" disabled>Начать первый урок</button><button id="rev" hidden></button></div></div>
-<div class="hero-art" aria-hidden="true"><div class="artcard art1"></div><div class="artcard art2"></div><div class="artcard art3"><small>SR / RU</small><b>Dobar<br>dan!</b><span class="mini">Добрый день!</span><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></section>
-<section class="progress-box"><div><div class="section-label">Твой прогресс</div><div class="progress-n"><span id="progressCount">0</span><small> / 3000 слов</small></div><p id="stat">Загружаю сцены…</p><div class="meter"><i id="mt" style="width:0"></i></div></div><div class="course-meta"><span><b>300</b>сцен</span><span><b>600</b>уроков</span><span><b>5</b>слов за урок</span></div></section>
-</div>
-<section id="tr"><div><span class="training-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="12" height="18" rx="3" transform="rotate(-7 9 14)"/><rect x="17" y="10" width="12" height="18" rx="3" transform="rotate(8 23 19)"/><path d="m7 14 2 2 3-4m9 7 2 2 3-4"/></svg></span><span><h2>Парочки</h2><p id="trs"></p></span></div><button id="trb" disabled>Играть</button><div id="trm" role="group" aria-label="Какие слова повторять"></div></section>
-</div>
-<div id="list"><div class="scene-toolbar"><h2>Сцены</h2><label class="level-select"><span class="sr-only">Уровень слов</span><select id="lv" aria-label="Уровень слов"></select><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></label></div><div id="li"></div><button id="sup">Поддержать проект</button><p class="cred">Рисунки: Cards Studio, часть исходной геометрии: <a href="https://github.com/microsoft/fluentui-emoji">Fluent Emoji</a>, © Microsoft, лицензия MIT. Голос: <a href="https://huggingface.co/adlinga/styletts2-76m-serbian">Serbian StyleTTS2</a>, © Viktor Skliznev, Apache 2.0, по записям из <a href="https://huggingface.co/datasets/daremc86/serbian_common_voice">набора daremc86</a>, CC BY 4.0. <a href="licenses.txt">Лицензии</a>.</p></div></div></div>
+<section id="catalog-progress" aria-label="Твой прогресс">
+<div class="catalog-progress-top"><div><div class="section-label">Твой прогресс</div><div class="progress-n"><span id="progressCount">0</span><small> / 3000 слов</small></div></div><p id="stat">Загружаю уроки…</p></div>
+<div class="meter"><i id="mt" style="width:0"></i></div>
+<button class="catalog-start" id="cont" disabled>Начать обучение</button>
+</section>
+<div id="list"><div class="scene-toolbar"><h2>Уроки</h2><label class="level-select"><span class="sr-only">Уровень слов</span><select id="lv" aria-label="Уровень слов"></select><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></label></div><div id="li"></div><p class="cred">Рисунки: Cards Studio, часть исходной геометрии: <a href="https://github.com/microsoft/fluentui-emoji">Fluent Emoji</a>, © Microsoft, лицензия MIT. Голос: <a href="https://huggingface.co/adlinga/styletts2-76m-serbian">Serbian StyleTTS2</a>, © Viktor Skliznev, Apache 2.0, по записям из <a href="https://huggingface.co/datasets/daremc86/serbian_common_voice">набора daremc86</a>, CC BY 4.0. <a href="licenses.txt">Лицензии</a>.</p></div></div></div>
 <style>
 #wrap{height:100%;display:flex;justify-content:center}#app{width:100%;max-width:460px;background:var(--app);display:flex;flex-direction:column}
 @media(min-width:620px) and (min-height:700px){#wrap{padding:20px 0}#app{max-height:820px;border-radius:26px;overflow:hidden}}
@@ -235,7 +233,7 @@ main>p{font-size:15px;line-height:1.42;color:var(--soft)}
 <section id="cards-about" hidden><div class="ca-shell"><div class="ca-top"><button class="ca-back" id="cards-about-back">Назад</button></div><h1>О проекте</h1><p>cards. Языки для реальной жизни.</p>
 <div class="ca-stats"><div class="ca-stat"><b id="ca-words">3 000</b><small>сербских слов</small></div><div class="ca-stat"><b id="ca-lessons">600</b><small>уроков</small></div><div class="ca-stat"><b id="ca-scenes">300</b><small>сцен</small></div><div class="ca-stat"><b>5</b><small>слов за урок</small></div></div>
 <div class="ca-card"><h2>Для жизни в Сербии</h2><p>Практические ситуации: дом, кафе, транспорт, покупки, общение и повседневные дела.</p></div>
-<div class="ca-card"><h2>От первых слов к 3 000</h2><p>Четыре ступени: первые 540 слов, до 1 000, до 2 000 и до 3 000. В каждой сцене — два урока по пять слов, с интерактивными заставками и повторением.</p></div>
+<div class="ca-card"><h2>От первых слов к 3 000</h2><p>Четыре ступени: 0–500, 501–1000, 1001–2000 и 2001–3000 слов. В каждой сцене — два урока по пять слов, с интерактивными заставками и повторением.</p></div>
 <div class="ca-card"><h2>Как устроено обучение</h2><ul><li>Иллюстрированные сцены и карточки.</li><li>Озвучка слов и примеров.</li><li>Выбор ответа, письмо, голосовой ввод (если поддерживается устройством), пары и фразы.</li><li>Сербская латиница и кириллица.</li><li>Интервальные повторения, тренировка и игра «Парочки».</li></ul></div>
 <div class="ca-card"><h2>Бесплатно для каждого</h2><p>Cards создаётся людьми для людей. Все уроки бесплатны. Открой Кардика, чтобы поделиться приложением или добровольно поддержать проект.</p></div>
 <div class="ca-card"><h2>Иллюстрации и озвучка</h2><p>Cards Studio; часть исходной геометрии — Fluent Emoji. Голос — Serbian StyleTTS2. <a href="licenses.txt" style="color:inherit">Лицензии</a>.</p></div></div></section><dialog id="cards-support-modal" aria-labelledby="cs-title"><div id="cs-heart" aria-hidden="true">♡</div><h2 id="cs-title">Поддержать проект</h2><p>Cards бесплатно. Данный курс строится людьми для людей и абсолютно бесплатный.</p><p>Помоги проекту: отправь ссылку тому, кому он действительно важен.</p><div class="cs-actions"><button id="cs-share" class="cs-primary">Поделиться</button><button id="cs-donate">Поддержать проект</button><ul class="pay" id="cs-pay" hidden></ul><button id="cs-close" class="cs-close">Продолжить обучение</button></div><p id="cs-status" role="status" hidden></p><a id="cs-link" href="https://wildfowl3113-bot.github.io/srpski/" hidden>https://wildfowl3113-bot.github.io/srpski/</a></dialog><div id="cards-launch"><div class="cl-stage" id="cl-stage" data-color="lime" aria-label="Главное меню Cards">
@@ -316,26 +314,24 @@ put=(n,x,y,s)=>`<svg x="${x-s/2}" y="${y-s}" width="${s}" height="${s}" viewBox=
 slot=(n,k)=>{const g=Math.min(78,372/n);return 200+(k-(n-1)/2)*g},
 art=(s,ws)=>{const n=ws.length,D=n?[[62,172,92],[338,172,92]]:[[125,206,128],[278,206,128]];return`<svg viewBox="0 0 400 250" aria-hidden="true">${BG[s.bg]}${s.d.map((d,i)=>put(d,...D[i])).join("")}${ws.map((c,k)=>`<ellipse cx="${slot(n,k)}" cy="236" rx="28" ry="5" fill="#0003"/>`+put(c.i,slot(n,k),238,64)).join("")}</svg>`};
 
-const LV=[[1,"Начало","первые 540"],[2,"До 1000","541–1000"],[3,"До 2000","1001–2000"],[4,"До 3000","2001–3000"]],
+const LV=[[1,"0–500 слов"],[2,"501–1000 слов"],[3,"1001–2000 слов"],[4,"2001–3000 слов"]],
 known=()=>Object.keys(P.st).filter(w=>BY[w]),lvOf=l=>l.s.lv||1,
 pool=()=>P.trm=="k"?known().map(w=>BY[w]):P.trm?LES.filter(l=>lvOf(l)==P.trm).flatMap(l=>l.w):Object.values(BY);
 function home(){studioNav++;$("#cards-about").hidden=true;
  quiet();if(tts?.active())tts.stop().catch(()=>{});run=null;$("#app").classList.remove("train");$("#wrap").hidden=true;$("#home").hidden=false;
  const dn=l=>P.done[l.id],n=LES.filter(dn).length,d=due(),cur=P.lv||lvOf(LES.find(l=>!dn(l))||LES[0]),nx=LES.find(l=>!dn(l)&&lvOf(l)==cur)||LES.find(l=>!dn(l)),kn=known().length;
  if((P.trm=="k"&&kn<20)||(P.trm&&P.trm!="k"))P.trm=0;
- $("#progressCount").textContent=(n*5).toLocaleString("ru-RU"); $("#stat").textContent=n?`Пройдено ${n} из ${LES.length} уроков · ${d.length} слов к повторению`:"Начни с короткого урока. Всего 5 новых слов за раз.";
- $("#trb").disabled=false;$("#trs").textContent=`Подбирайте пары без остановки.${P.tr?` Собрано пар: ${P.tr}`:""}`;$("#mt").style.width=n/LES.length*100+"%";
- $("#trm").innerHTML=[[0,"Все слова"],["k",kn<20?"Мои: после 4 уроков":`Мои: ${kn}`]].map(([v,t])=>`<button data-m="${v}" aria-pressed="${(P.trm||0)==v}"${v=="k"&&kn<20?" disabled":""}>${t}</button>`).join("");
- $("#cont").disabled=!nx;$("#cont").textContent=nx?(n||cur>1?`Дальше: ${nx.s.t}`:"Начать первый урок"):"Все уроки пройдены";$("#cont").onclick=()=>nx&&lesson(nx);
- $("#rev").hidden=!d.length;$("#rev").textContent=`Повторить слова: ${d.length}`;$("#rev").onclick=()=>review();
- $("#lv").innerHTML=LV.map(([v,t,c])=>`<option value="${v}"${v==cur?" selected":""}>${v==1?"Первые 540 слов":c+" слов"}</option>`).join("");
- let b="",h="";SC.forEach((s,i)=>{if((s.lv||1)!=cur)return;if(s.b!=b){h+=`${b?"</div>":""}<h2>${s.b}</h2><div class="scs">`;b=s.b}
- h+=`<section class="sc"><h3>${s.t}</h3><div class="ls">${[0,1].map(k=>`<button data-l="${i*2+k}" class="${P.done[s.id*2+k]?"done":""}" aria-label="${s.t}, часть ${k+1}${P.done[s.id*2+k]?", пройдена":""}">${P.done[s.id*2+k]?"✓ ":""}Часть ${k+1}</button>`).join("")}</div></section>`});
+ $("#progressCount").textContent=(n*5).toLocaleString("ru-RU"); $("#stat").textContent=`${n} из ${LES.length} уроков${d.length? ` · ${d.length} к повторению`:""}`;
+ $("#mt").style.width=n/LES.length*100+"%";
+ $("#cont").disabled=!nx;$("#cont").textContent=nx?(n?"Продолжить обучение":"Начать обучение"):"Все уроки пройдены";$("#cont").onclick=()=>nx&&lesson(nx);
+ $("#lv").innerHTML=LV.map(([v,t])=>`<option value="${v}"${v==cur?" selected":""}>${t}</option>`).join("");
+ let b="",h="";SC.forEach((s,i)=>{if((s.lv||1)!=cur)return;if(s.b!=b){h+=`${b?"</div>":""}<h2>${esc(s.b)}</h2><div class="lesson-grid">`;b=s.b}
+ const done=(P.done[s.id*2]?5:0)+(P.done[s.id*2+1]?5:0),tone=i%3;
+ h+=`<div class="lesson-stack tone-${tone}"><button class="lesson-tile${done===10?" lesson-done":""}" data-sc="${i}" aria-label="${esc(s.t)}, изучено ${done} из 10 слов"><span class="lesson-title">${esc(s.t)}</span><span class="lesson-foot"><span class="lesson-small">${done===10?"✓ ":""}${done}/10 слов</span><span class="lesson-mini-meter" aria-hidden="true"><i style="width:${done*10}%"></i></span></span></button></div>`});
  $("#li").innerHTML=h+"</div>";window.CardsLaunch?.progress(n>0||kn>0);window.CardsLaunch?.layout();
 }
 $("#lv").onchange=e=>{P.lv=+e.target.value;save();home();$("#lv").focus()};
-$("#trm").onclick=e=>{const b=e.target.closest("[data-m]");if(!b||b.disabled)return;P.trm=b.dataset.m=="k"?"k":+b.dataset.m;save();home();$(`#trm [data-m="${P.trm}"]`).focus()};
-$("#li").onclick=e=>{const b=e.target.closest("[data-l]");if(b)lesson(LES[+b.dataset.l])};
+$("#li").onclick=e=>{const b=e.target.closest("[data-sc]");if(!b)return;const i=+b.dataset.sc,first=LES[i*2],second=LES[i*2+1];if(first&&second)lesson(!P.done[first.id]?first:!P.done[second.id]?second:first)};
 
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition,web={r:null,on:false,active:()=>web.on,stop:async()=>{try{web.r?.stop()}catch(e){}},
 start:()=>new Promise((ok,no)=>{const r=web.r=new SR;let up=false;r.lang="sr-RS";r.interimResults=true;r.maxAlternatives=5;r.onstart=()=>{up=web.on=true;drawMic("listening");ok()};
@@ -458,7 +454,6 @@ function support(go,skip,expanded=false){
  u.onclick=async e=>{const c=e.target.closest("[data-c]");if(!c)return;const k=await copy(PAY[c.dataset.c][1],c.parentNode.querySelector("code"));u.querySelectorAll("[data-c]").forEach(x=>{x.textContent="Скопировать";x.classList.remove("ok")});c.textContent=k?"Скопировано":"Выделено: скопируйте вручную";c.classList.toggle("ok",k)};
  ready(true,skip);N.onclick=go;M.scrollTop=0;M.querySelector("h1").focus({preventScroll:true});if(expanded)b.click();
 }
-$("#sup").onclick=cardsSupportPopup;
 function cardsSupportPopup(){
  const d=$("#cards-support-modal"),pay=$("#cs-pay"),status=$("#cs-status"),link=$("#cs-link"),donate=$("#cs-donate");
  if(d.open)return;
@@ -482,7 +477,7 @@ function cardsTraining(){
 function cardsNavigate(name){
  $("#cards-about").hidden=true;
  if(name==="about")return cardsAbout();
- if(name==="course"){home();if(!$("#cont").disabled)$("#cont").click();return}
+ if(name==="course"){home();$("#home").scrollTop=0;$("#cont").focus({preventScroll:true});return}
  if(name==="training")return cardsTraining();
  if(name==="pairs"){home();return train()}
 }
@@ -506,9 +501,10 @@ async function train(){
  stat=()=>$("#tst").textContent=`Собрано пар: ${won}${miss?`, ошибок: ${miss}`:""}`,
  put2=(s,k,c)=>{const e=M.querySelector(`#tg [data-s="${s}"][data-k="${k}"]`);e.outerHTML=cell(c,s,k,true)};
  L=draw(5);R=shuf(L);if(STUDIO)await STUDIO.prepare(L);if(nav!==studioNav)return;
- M.innerHTML=head("Парочки")+`<p id="tst" role="status"></p><div id="tg">${L.map((c,k)=>cell(c,"l",k)+cell(R[k],"r",k)).join("")}</div>`;stat();M.onclick=null;M.scrollTop=0;M.querySelector("h1").focus({preventScroll:true});
+ M.innerHTML=head("Парочки")+`<div id="pair-scope" role="group" aria-label="Какие слова повторять"><button data-m="0" aria-pressed="${P.trm!=="k"}">Все слова</button><button data-m="k" aria-pressed="${P.trm==="k"}"${known().length<20?" disabled":""}>${known().length<20?"Мои: после 4 уроков":`Мои: ${known().length}`}</button></div><p id="tst" role="status"></p><div id="tg">${L.map((c,k)=>cell(c,"l",k)+cell(R[k],"r",k)).join("")}</div>`;stat();M.onclick=null;M.scrollTop=0;M.querySelector("h1").focus({preventScroll:true});
  const refill=async()=>{const box=$("#tg"),t=draw(gone.length),q=shuf(t),li=[],ri=[];if(STUDIO)await STUDIO.prepare(t);if($("#tg")!==box||nav!==studioNav)return;L.forEach((c,k)=>gone.includes(c)&&li.push(k));R.forEach((c,k)=>gone.includes(c)&&ri.push(k));gone=[];
   li.forEach((k,i)=>{L[k]=t[i];put2("l",k,t[i])});ri.forEach((k,i)=>{R[k]=q[i];put2("r",k,q[i])});lock=false};
+ $("#pair-scope").onclick=e=>{const b=e.target.closest("[data-m]");if(!b||b.disabled)return;const v=b.dataset.m==="k"?"k":0;if((P.trm||0)===v)return;P.trm=v;save();train()};
  $("#tg").onclick=e=>{const b=e.target.closest("button");if(!b||lock||b.classList.contains("ok"))return;M.querySelectorAll("#tg .no").forEach(x=>x.classList.remove("no"));
   if(!a||a.dataset.s==b.dataset.s){a?.classList.remove("sel");a=a==b?null:b;a?.classList.add("sel");return}
   a.classList.remove("sel");const l=a.dataset.s=="l"?a:b,o=l==a?b:a,c=L[+l.dataset.k],d=R[+o.dataset.k],box=$("#tg");
@@ -516,7 +512,6 @@ async function train(){
   else{miss++;l.classList.add("no");o.classList.add("no");if(!again.some(x=>x.c==c))again.push({c,at:won+6})}
   a=null;stat()};
 }
-$("#trb").onclick=train;
 const script=()=>{document.querySelectorAll("[data-z]").forEach(x=>x.textContent=zt(x.dataset.z));document.querySelectorAll("[data-o]").forEach(x=>x.textContent=P.cyr?x.dataset.o:cyr(x.dataset.o));document.querySelectorAll(".scr").forEach(b=>{b.textContent=P.cyr?"Latinica":"Ћирилица";b.setAttribute("aria-label",P.cyr?"Показать латиницей":"Показать кириллицей")})};
 document.querySelectorAll(".scr").forEach(b=>b.onclick=()=>{P.cyr=!P.cyr;save();script();drawKeys()});$("#x").onclick=home;
 document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)say(b.dataset.say)});
@@ -524,7 +519,7 @@ if(voice)speechSynthesis.getVoices();
 window.claude?.use?.("tts").then(async t=>{if(!t)return;tl=await t.languages?.().catch(()=>[])||[];tts=t}).catch(()=>{});
 window.claude?.use?.("dictation").then(d=>{if(!d)return;dict=d;fails=0;d.onPartial(e=>e.text&&heard?.(e.text,false));d.onFinal(e=>heard?.(e.text,true));d.onState(e=>drawMic(e.state))}).catch(()=>{});
 script();
-Promise.all(["scenes.json","icons.json","audio.json"].map(f=>fetch(f).then(r=>{if(!r.ok)throw r.status;return r.json()}))).then(([s,i,au])=>{AUD=Object.fromEntries(au.map(x=>[x[0],x.slice(1)]));SC=s;IC=Object.fromEntries(i);STUDIO=window.CardsStudio?.create(IC,SC)||null;SC.forEach((x,j)=>{x.w.forEach(c=>BY[c.w]=c);for(const k of[0,1])LES.push({n:j*2+k,id:x.id*2+k,s:x,k,w:x.w.slice(k*5,k*5+5)})});home();window.CardsLaunch?.ready();
+Promise.all(["scenes.json?v=500-range","icons.json","audio.json"].map(f=>fetch(f).then(r=>{if(!r.ok)throw r.status;return r.json()}))).then(([s,i,au])=>{AUD=Object.fromEntries(au.map(x=>[x[0],x.slice(1)]));SC=s;IC=Object.fromEntries(i);STUDIO=window.CardsStudio?.create(IC,SC)||null;SC.forEach((x,j)=>{x.w.forEach(c=>BY[c.w]=c);for(const k of[0,1])LES.push({n:j*2+k,id:x.id*2+k,s:x,k,w:x.w.slice(k*5,k*5+5)})});home();window.CardsLaunch?.ready();
 let a=null;try{a=JSON.parse(sessionStorage.getItem(KEY+"-run"));sessionStorage.removeItem(KEY+"-run")}catch(e){}if(a&&Date.now()-a.t<12e4&&Array.isArray(a.ws)&&a.ws.every(w=>BY[w])){window.CardsLaunch?.resume();a.l<0?review(a):LES[a.l]&&lesson(LES[a.l],a)}}).catch(()=>{$("#stat").textContent="Не удалось загрузить сцены. Обновите страницу.";window.CardsLaunch?.failed()});
 }</script><script>
 if(/tgWebApp/.test(location.hash+location.search)){const pe=n=>{try{window.TelegramWebviewProxy?.postEvent(n,"{}")}catch{}};pe("web_app_ready");pe("web_app_expand");const t=document.createElement("script");t.src="https://telegram.org/js/telegram-web-app.js";t.async=true;t.onload=()=>{const w=window.Telegram?.WebApp;if(!w)return;w.ready();w.expand();if(w.isVersionAtLeast?.("7.7"))w.disableVerticalSwipes();w.onEvent("viewportChanged",e=>e.isStateStable&&window.fitApp?.());window.fitApp?.()};document.head.append(t)}
@@ -575,5 +570,44 @@ if(/tgWebApp/.test(location.hash+location.search)){const pe=n=>{try{window.Teleg
 #invite-status{font-size:13px;margin-top:12px;color:var(--soft)}
 #invite-link{display:block;margin:8px 0 0;overflow-wrap:anywhere;font-size:13px;color:var(--ink)}
 @media(max-height:580px){#invite-dialog{padding:18px 16px}.invite-emblem{width:58px;height:58px;margin-bottom:10px}.invite-emblem svg{width:50px;height:50px}#invite-title{font-size:25px;margin-bottom:12px}#invite-copy{font-size:14px;gap:7px}.invite-actions{margin-top:14px;gap:6px}.invite-actions button{min-height:44px;font-size:15px}}
+</style>
+<style>
+#catalog-progress{margin:0 0 20px;background:var(--app);border:1px solid var(--line);border-radius:20px;padding:17px;display:grid;gap:13px}
+#catalog-progress .catalog-progress-top{display:flex;align-items:flex-end;gap:12px;justify-content:space-between}
+#catalog-progress .section-label{font-size:13px;text-transform:uppercase;font-weight:650;color:var(--soft);letter-spacing:.6px}
+#catalog-progress .progress-n{font-size:33px;margin-top:4px;line-height:1.1;white-space:nowrap}
+#catalog-progress .progress-n small{font-size:14px;color:var(--soft)}
+#catalog-progress #stat{font-size:13px;line-height:1.35;color:var(--soft);text-align:right;max-width:160px;margin:0}
+#catalog-progress .meter{height:8px;width:100%;max-width:none;background:var(--tile)}
+#catalog-progress .catalog-start{width:100%;background:#d7f56b;color:#21182f;font-weight:750;border-radius:14px;min-height:49px;padding:10px 14px;box-shadow:0 3px 0 #9fb744;font-size:16px}
+#catalog-progress .catalog-start:active{transform:translateY(2px);box-shadow:0 1px 0 #9fb744}
+#catalog-progress .catalog-start:disabled{background:var(--tile);color:var(--soft);box-shadow:none;cursor:default}
+#home #list{margin-top:12px;padding:0 0 32px;background:none}
+#home .scene-toolbar{margin:0 0 16px!important}
+#home .scene-toolbar h2{font-size:25px!important}
+#home #lv{font-size:15px;padding-left:13px;min-height:44px;background:var(--app);border-color:var(--line)}
+#home #li h2{font-size:15px;font-weight:650;letter-spacing:0;color:var(--soft);margin:20px 0 9px!important}
+.lesson-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:15px 13px;padding:3px 3px 7px}
+.lesson-stack{position:relative;isolation:isolate;margin:4px 2px 5px;min-width:0;--front:#d7f56b;--back:#a997ec;--other:#eea8c4}
+.lesson-stack.tone-1{--front:#eea8c4;--back:#a997ec;--other:#d7f56b}
+.lesson-stack.tone-2{--front:#a997ec;--back:#eea8c4;--other:#d7f56b}
+.lesson-stack::before,.lesson-stack::after{content:"";position:absolute;inset:2px 4px 0;border-radius:17px;border:1px solid #49395230;z-index:-1;background:var(--back);transform:rotate(-3.5deg) translate(-1px,1px);box-shadow:0 3px 6px #120b211a}
+.lesson-stack::after{background:var(--other);transform:rotate(3deg) translate(2px,2px);inset:3px 5px 0}
+.lesson-tile{width:100%;height:100%;min-height:115px;text-align:left;color:#30283f;background:var(--front);border:1px solid #49395240;box-shadow:inset 0 1px 0 #ffffff60,0 3px 6px #140f2920;border-radius:16px;display:flex;flex-direction:column;justify-content:space-between;gap:11px;position:relative;padding:14px 12px;transition:transform .15s,box-shadow .15s;outline-offset:4px}
+.lesson-tile:active{transform:scale(.97)}
+.lesson-tile:hover{box-shadow:inset 0 1px 0 #ffffff60,0 5px 9px #140f2930}
+.lesson-title{font-size:17px;font-weight:750;letter-spacing:-.4px;line-height:1.22;overflow-wrap:anywhere}
+.lesson-foot{display:flex;flex-direction:column;gap:5px}
+.lesson-small{font-size:11px;font-weight:650;color:#30283f;opacity:.78;line-height:1.25}
+.lesson-mini-meter{height:4px;background:#30283f24;width:100%;border-radius:6px;overflow:hidden}
+.lesson-mini-meter i{display:block;height:100%;background:#30283f;border-radius:6px}
+.lesson-done .lesson-small{opacity:1}
+#pair-scope{display:flex;gap:7px;flex-wrap:wrap;flex:none}
+#pair-scope button{min-height:39px;border-radius:10px;border:1px solid var(--line);background:var(--tile);padding:4px 12px;font-size:14px;font-weight:650}
+#pair-scope button[aria-pressed=true]{background:var(--go);border-color:var(--go);color:light-dark(white,#201631)}
+#pair-scope button:disabled{opacity:.5;cursor:default}
+@media(max-width:680px){#catalog-progress{padding:14px;gap:13px;margin-bottom:20px}#catalog-progress .progress-n{font-size:29px}#catalog-progress .progress-n small{font-size:12px}#catalog-progress #stat{font-size:12px;max-width:138px}#catalog-progress .catalog-start{min-height:46px}#home .scene-toolbar h2{font-size:23px!important}#home #lv{font-size:13px;min-height:42px}.lesson-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px;padding:3px 3px 5px}.lesson-tile{min-height:105px;padding:12px 10px;gap:9px}.lesson-title{font-size:15px}.lesson-small{font-size:11px}.lesson-stack::before,.lesson-stack::after{border-radius:15px}.lesson-tile{border-radius:14px}#home #li h2{margin:16px 0 8px!important}}
+@media(max-width:345px){.lesson-grid{gap:10px 7px}.lesson-title{font-size:14px}.lesson-tile{padding:10px 8px;min-height:102px}#catalog-progress .progress-n{font-size:26px}#catalog-progress .progress-n small{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.lesson-tile{transition:none}}
 </style>
 </body></html>
