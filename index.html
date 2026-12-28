@@ -1,6 +1,23 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
 <title>cards. — Сербский по сценам</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Cards">
+<meta property="og:title" content="Cards — Сербский по сценам">
+<meta property="og:description" content="3 000 слов, 600 уроков. Учим сербский по карточкам и живым ситуациям. Полностью бесплатно.">
+<meta property="og:url" content="https://wildfowl3113-bot.github.io/srpski/">
+<meta property="og:image" content="https://wildfowl3113-bot.github.io/srpski/cards-share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Розовый Кардик улыбается: Сербский по сценам, 3 000 слов, 600 уроков, бесплатно.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cards — Сербский по сценам">
+<meta name="twitter:description" content="3 000 слов, 600 уроков. Полностью бесплатно.">
+<meta name="twitter:image" content="https://wildfowl3113-bot.github.io/srpski/cards-share.jpg">
+<meta name="twitter:image:alt" content="Сербский по сценам. Cards — 3 000 слов, 600 уроков, бесплатно.">
+
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Cards">
 <meta name="keywords" content="Курс сербского для русскоязычных: 300 сцен, 600 уроков, 3000 самых частых слов. Урок строится на сцене и карточках: посмотреть слово, выбрать, написать или сказать по-сербски, подобрать пары и в конце собрать короткую фразу. Есть повторение, латиница и кириллица. Serbian vocabulary course, flashcards, spaced repetition app.">
@@ -429,7 +446,7 @@ async function copy(t,el){try{await navigator.clipboard.writeText(t);return true
  const a=document.createElement("textarea");a.value=t;a.readOnly=true;a.style.cssText="position:fixed;top:0;opacity:0";document.body.append(a);a.select();let k=false;try{k=document.execCommand("copy")}catch{}a.remove();if(!k){const s=getSelection();s.removeAllRanges();const g=document.createRange();g.selectNodeContents(el);s.addRange(g)}return k}
 // Invite once, after three distinct completed lessons. Existing progress is preserved.
 const shouldInvite=()=>!P.inviteSeen&&LES.filter(l=>P.done[l.id]).length===3;
-const SHARE_URL="https://wildfowl3113-bot.github.io/srpski/";
+const SHARE_URL="https://clck.su/grDDU";
 function invite(go){
  const d=$("#invite-dialog"),b=$("#invite-share"),status=$("#invite-status"),link=$("#invite-link");
  if(d.open)return;
