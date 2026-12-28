@@ -638,4 +638,26 @@ if(/tgWebApp/.test(location.hash+location.search)){const pe=n=>{try{window.Teleg
 @media(max-width:345px){.lesson-grid{gap:10px 7px}.lesson-title{font-size:14px}.lesson-tile{padding:10px 8px;min-height:102px}#catalog-progress .progress-n{font-size:26px}#catalog-progress .progress-n small{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.lesson-tile{transition:none}}
 </style>
+<script id="cards-visit-counter">
+/* Count one visible opening, without sending lesson state, cookies or referrer from Cards. */
+(function(){
+ if(location.hostname!=="wildfowl3113-bot.github.io"||!["/srpski/","/srpski/index.html"].includes(location.pathname))return;
+ let sent=false;
+ function countVisibleOpening(){
+  if(sent||document.visibilityState!=="visible"||document.prerendering)return;
+  sent=true;
+  const hit=new Image();
+  hit.alt="";hit.setAttribute("aria-hidden","true");hit.width=1;hit.height=1;hit.style.cssText="position:absolute;left:-9999px;width:1px;height:1px;pointer-events:none";
+  hit.referrerPolicy="no-referrer";
+  hit.crossOrigin="anonymous";
+  hit.src="https://hits.sh/wildfowl3113-bot.github.io/srpski.svg?view=today-total";
+  document.body.appendChild(hit);
+  document.removeEventListener("visibilitychange",countVisibleOpening);
+  document.removeEventListener("prerenderingchange",countVisibleOpening);
+ }
+ document.addEventListener("visibilitychange",countVisibleOpening);
+ document.addEventListener("prerenderingchange",countVisibleOpening);
+ countVisibleOpening();
+})();
+</script>
 </body></html>
