@@ -28,20 +28,34 @@ function shuffled(a){const v=a.slice();for(let i=v.length-1;i>0;i--){const j=Mat
 function scheduleAction(){clearTimeout(actionTimer);actionTimer=setTimeout(()=>{if(phase!=="companion")return;if(document.hidden||document.querySelector("dialog[open]")){scheduleAction();return}nextAction()},ACT_INTERVAL)}
 function nextAction(){if(phase!=="companion")return;clearTimeout(actionEnd);if(!actionBag.length){actionBag=shuffled(actions);if(actionBag[0]===lastAction)[actionBag[0],actionBag[1]]=[actionBag[1],actionBag[0]]}lastAction=actionBag.shift();stage.dataset.action=lastAction;actionEnd=setTimeout(()=>{if(phase==="companion")stage.dataset.action="idle"},ACT_DURATION);scheduleAction()}
 function startActions(){stopActions();actionBag=[];lastAction=null;scheduleAction()}
-function reset(advance=false){clearMorph();stopIdle();stopActions();trail.replaceChildren();phase="idle";document.body.classList.remove("cards-companion");stage.classList.remove("cl-turning","cl-buddy-visible","cl-focus-view");setMenu(false);setInert(true);sign.disabled=false;sign.setAttribute("aria-label","Открыть меню");frontCard(advance?(front+1)%3:front);startIdle()}
+// The home-screen tip is independent from study progress and never overlays lessons.
+const tip=$("cl-install-hint"),tipSteps=$("cl-install-steps"),tipClose=$("cl-install-close"),tipKey="cards-install-hint-dismissed-v1";
+const ua=navigator.userAgent||"",isIOS=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),isAndroid=/Android/i.test(ua);
+const installed=()=>navigator.standalone===true||["standalone","fullscreen","minimal-ui"].some(mode=>matchMedia("(display-mode: "+mode+")").matches);
+let tipDismissed=false,tipTimer;
+try{tipDismissed=localStorage.getItem(tipKey)==="1"}catch{}
+function hideInstallHint(){clearTimeout(tipTimer);tip.hidden=true}
+function showInstallHint(){
+ hideInstallHint();
+ if(tipDismissed||installed()||!(isIOS||isAndroid)||phase!=="idle")return;
+ tipSteps.textContent=isIOS?"В Safari: «Поделиться» ↑ → «На экран Домой» → «Добавить».":"В Chrome: меню ⋮ → «Добавить на главный экран» (или «Установить приложение»).";
+ tipTimer=setTimeout(()=>{if(phase==="idle"&&!tipDismissed&&!installed())tip.hidden=false},350);
+}
+tipClose.addEventListener("click",()=>{tipDismissed=true;try{localStorage.setItem(tipKey,"1")}catch{}hideInstallHint()});
+function reset(advance=false){clearMorph();stopIdle();stopActions();trail.replaceChildren();phase="idle";document.body.classList.remove("cards-companion");stage.classList.remove("cl-turning","cl-buddy-visible","cl-focus-view");setMenu(false);setInert(true);sign.disabled=false;sign.setAttribute("aria-label","Открыть меню");frontCard(advance?(front+1)%3:front);startIdle();showInstallHint()}
 function makeBubbles(color){trail.replaceChildren();if(reduced.matches)return;const n=20,shades=[palette[color],"#f7e9fb","#eea8c4","#a997ec","#d7f56b"];for(let i=0;i<n;i++){const t=i/(n-1),angle=-Math.PI/2+2*Math.PI*t,r=55.5*(1-.64*t),direction=angle+.34,b=document.createElement("i");b.className="cl-bubble";b.style.setProperty("--x",Math.cos(angle)*r+"px");b.style.setProperty("--y",Math.sin(angle)*r+"px");b.style.setProperty("--dx",Math.cos(direction)*(15+i%4*4)+"px");b.style.setProperty("--dy",(Math.sin(direction)*17-15)+"px");b.style.setProperty("--size",(4+(i*7)%11)+"px");b.style.setProperty("--delay",Math.round(t*900)+"ms");b.style.setProperty("--bubble",shades[i%5]);trail.append(b)}}
 function morph(){
- if(phase!=="idle")return;phase="turning";stopIdle();const color=colors[front];stage.dataset.color=color;sign.disabled=true;sign.setAttribute("aria-label","Колода превращается в Кардика");stage.classList.add("cl-turning");makeBubbles(color);
+ if(phase!=="idle")return;phase="turning";hideInstallHint();stopIdle();const color=colors[front];stage.dataset.color=color;sign.disabled=true;sign.setAttribute("aria-label","Колода превращается в Кардика");stage.classList.add("cl-turning");makeBubbles(color);
  later(()=>{if(phase!=="turning")return;stage.classList.remove("cl-turning");stage.classList.add("cl-buddy-visible");phase="revealing";later(()=>{if(phase!=="revealing")return;phase="menu";setMenu(true);sign.disabled=false;sign.setAttribute("aria-label","Вернуться к колоде");updateButtons();if(ready)course.focus({preventScroll:true})},reduced.matches?0:340)},reduced.matches?0:1000);
  later(()=>trail.replaceChildren(),reduced.matches?0:1720)
 }
 function updateButtons(){course.textContent=failed?"Повторить загрузку":hasProgress?"Продолжить обучение":"Начать обучение";buttons.forEach(b=>b.disabled=!ready&&!(failed&&b===course))}
 function companion(){
- clearMorph();stopIdle();trail.replaceChildren();phase="companion";setMenu(false);setInert(false);document.body.classList.add("cards-companion");
+ hideInstallHint();clearMorph();stopIdle();trail.replaceChildren();phase="companion";setMenu(false);setInert(false);document.body.classList.add("cards-companion");
  // Keep the existing sign in the DOM, transitioning its position/size rather than swapping the avatar.
  stage.classList.remove("cl-turning");stage.classList.add("cl-buddy-visible","cl-focus-view");sign.disabled=false;sign.setAttribute("aria-label","Поддержать проект");layout();startActions()
 }
-function showMenu(){clearMorph();stopActions();stopIdle();phase="menu";document.body.classList.remove("cards-companion");stage.classList.remove("cl-turning","cl-focus-view");stage.classList.add("cl-buddy-visible");setInert(true);setMenu(true);sign.disabled=false;sign.setAttribute("aria-label","Вернуться к колоде");updateButtons();if(ready)course.focus({preventScroll:true})}
+function showMenu(){hideInstallHint();clearMorph();stopActions();stopIdle();phase="menu";document.body.classList.remove("cards-companion");stage.classList.remove("cl-turning","cl-focus-view");stage.classList.add("cl-buddy-visible");setInert(true);setMenu(true);sign.disabled=false;sign.setAttribute("aria-label","Вернуться к колоде");updateButtons();if(ready)course.focus({preventScroll:true})}
 sign.onclick=()=>{if(phase==="idle")morph();else if(phase==="menu")reset(true);else if(phase==="companion")hooks.support?.()};
 buttons.forEach(b=>b.onclick=()=>{if(phase!=="menu")return;if(failed&&b===course){location.reload();return}if(!ready)return;companion();try{hooks.navigate?.(b.dataset.destination)}finally{layout();requestAnimationFrame(layout)}});
 new MutationObserver(()=>{if(phase==="companion")layout()}).observe(document.body,{attributes:true,attributeFilter:["hidden"],subtree:true});

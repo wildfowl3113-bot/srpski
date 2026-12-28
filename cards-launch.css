@@ -114,3 +114,14 @@ body.cards-companion #home .brandbar{padding-right:84px}
 
 @media(max-width:420px){body.cards-companion #home .brandbar .logo{display:none}body.cards-companion #home .brandbar .wordmark{font-size:25px}}
 #cs-link{overflow-wrap:anywhere;color:var(--ink);font-size:13px}
+
+/* A one-time, dismissible mobile install hint, separate from course content. */
+#cards-launch .cl-install-hint[hidden]{display:none!important}
+#cards-launch .cl-install-hint{position:absolute;z-index:4;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(380px,calc(100% - 28px));padding:13px 44px 13px 12px;display:flex;align-items:center;gap:11px;border:1px solid #655672;border-radius:20px;background:#31283f;color:#f6f1fc;box-shadow:0 8px 32px #100b1d66;pointer-events:auto;text-align:left}
+#cards-launch .cl-install-hint img{width:48px;height:48px;flex:none;border-radius:11px}
+#cards-launch .cl-install-copy{min-width:0;display:grid;gap:4px}
+#cards-launch .cl-install-copy strong{font-size:15px;font-weight:750;line-height:1.15;color:#d7f56b}
+#cards-launch .cl-install-copy p{margin:0;font-size:13px;line-height:1.4;color:#e1d9eb}
+#cards-launch #cl-install-close{position:absolute;right:3px;top:3px;width:40px;height:40px;min-height:40px;display:grid;place-items:center;border-radius:12px;background:transparent;font-size:25px;line-height:1;color:#cec1dd}
+#cards-launch #cl-install-close:focus-visible{outline-color:#d7f56b;outline-offset:-2px}
+@media(max-height:430px){#cards-launch .cl-install-hint{width:min(360px,calc(100% - 22px));bottom:5px;padding:8px 42px 8px 10px;gap:8px}#cards-launch .cl-install-hint img{width:36px;height:36px}#cards-launch .cl-install-copy p{font-size:12px}}

@@ -16,7 +16,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-he
 :focus-visible{outline:3px solid #0a6ea8;outline-offset:2px}
 h1,h2,h3,p{margin:0}h1{font-size:28px;line-height:1.1}h1:focus{outline:0}svg{display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style><link rel="stylesheet" href="cards-launch.css?v=1"><script src="studio.js"></script></head><body>
+</style><link rel="stylesheet" href="cards-launch.css?v=2"><script src="studio.js"></script></head><body>
 <style>
 #home{height:100%;overflow-y:auto}
 .hero{padding:28px max(5vw,16px) 0;max-width:980px;margin:auto}.hero h1{font-size:clamp(34px,7vw,52px)}.hero p{max-width:52ch;margin-top:8px}
@@ -262,7 +262,12 @@ main>p{font-size:15px;line-height:1.42;color:var(--soft)}
 </g></svg></div>
 </button>
 <div class="cl-menu" id="cl-menu" inert aria-hidden="true"><div class="cl-menu-brand">cards<b>.</b></div><button class="cl-primary" id="cl-course" data-destination="course">Начать обучение</button><button data-destination="training">Тренировка</button><button data-destination="pairs">Парочки</button><button class="cl-tertiary" data-destination="about">О проекте</button></div>
-</div></div><script src="cards-launch.js?v=1"></script>
+<aside class="cl-install-hint" id="cl-install-hint" aria-label="Cards на главном экране" hidden>
+<img src="apple-touch-icon.png" width="48" height="48" alt="" loading="lazy">
+<div class="cl-install-copy"><strong>Cards всегда под рукой</strong><p id="cl-install-steps"></p></div>
+<button id="cl-install-close" type="button" aria-label="Больше не показывать подсказку" title="Больше не показывать">×</button>
+</aside>
+</div></div><script src="cards-launch.js?v=2"></script>
 <script>const PAK={"300":[0,0,338517],"301":[1,0,344157],"302":[2,0,323757],"303":[3,0,348117],"304":[4,0,348957],"305":[5,0,347637],"306":[6,0,344037],"307":[7,0,347757],"308":[8,0,349557],"309":[9,0,356157],"310":[10,0,332517],"311":[11,0,346677],"312":[12,0,358917],"313":[13,0,346677],"314":[14,0,301677],"315":[15,0,320997],"316":[16,0,282957],"317":[17,0,286797],"318":[18,0,333237],"319":[19,0,291837],"320":[20,0,297237],"321":[21,0,279117],"322":[22,0,306597],"323":[23,0,292077],"324":[24,0,312477],"325":[25,0,297117],"326":[26,0,317277],"327":[27,0,292797],"328":[28,0,300957],"329":[29,0,304317],"330":[30,0,298917],"331":[31,0,286797],"332":[32,0,293997],"333":[33,0,296277],"334":[34,0,300237],"335":[35,0,305757],"336":[36,0,298917],"337":[37,0,296517],"338":[38,0,308157],"339":[39,0,303357],"340":[40,0,305037],"341":[41,0,311757],"342":[42,0,315717],"343":[43,0,302277],"344":[44,0,297357],"345":[45,0,303837],"346":[46,0,294597],"347":[47,0,304917],"348":[48,0,304677],"349":[49,0,314397],"350":[50,0,294237],"351":[51,0,303477],"352":[52,0,297117],"353":[53,0,314037],"354":[54,0,317277],"355":[55,0,303117],"356":[56,0,317637],"357":[57,0,293397],"358":[58,0,298797],"359":[59,0,321717],"360":[60,0,309957],"361":[61,0,313077],"362":[62,0,315957],"363":[63,0,307797],"364":[64,0,284397],"365":[65,0,312837],"366":[66,0,307077],"367":[67,0,300357],"368":[68,0,307557],"369":[69,0,304077],"370":[70,0,311877],"371":[71,0,303717],"372":[72,0,303957],"373":[73,0,314157],"374":[74,0,296997]},PB={},pak=n=>PB[n]??=fetch(`golos-${String(n).padStart(2,"0")}.bin`).then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).catch(e=>{delete PB[n];throw e});
 {
 const $=s=>document.querySelector(s),M=$("#main"),N=$("#next"),G=$("#msg"),KEY="srpski-kurs-1",STEP=[1,3,7,16,35,70];
