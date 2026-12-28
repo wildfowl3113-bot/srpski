@@ -220,6 +220,18 @@ main>p{font-size:15px;line-height:1.42;color:var(--soft)}
 @media (prefers-reduced-motion:reduce){button{transition:none}}
 </style>
 <div id="wrap" hidden><div id="app"><div id="top"><button id="x" aria-label="Выйти к списку сцен"><svg width="24" height="24" viewBox="0 0 24 24" style="margin:auto"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button><div id="bar"><i></i></div><span class="lesson-counter" id="step-count"></span><button class="scr"></button></div><main id="main"></main><div id="foot"><div id="msg" role="status"></div><button id="next">Дальше</button></div></div></div>
+<dialog id="invite-dialog" aria-labelledby="invite-title" aria-describedby="invite-copy">
+  <div class="invite-emblem" aria-hidden="true"><svg viewBox="0 0 68 68" fill="none"><rect x="8" y="13" width="32" height="43" rx="8" transform="rotate(-13 24 34)" fill="#A997EC" stroke="#302B43" stroke-width="2.5"/><rect x="28" y="12" width="32" height="43" rx="8" transform="rotate(12 44 34)" fill="#D7F56B" stroke="#302B43" stroke-width="2.5"/><path d="M35 34l7 7 12-14" stroke="#302B43" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <h1 id="invite-title">Cards бесплатно.</h1>
+  <div id="invite-copy"><p>Данный курс строится людьми для людей и абсолютно бесплатный.</p><p>Помоги проекту: отправь ссылку тому, кому он действительно важен.</p></div>
+  <div class="invite-actions">
+    <button id="invite-share" type="button">Поделиться</button>
+    <button id="invite-support" type="button">Поддержать проект</button>
+    <button id="invite-continue" type="button">Продолжить обучение</button>
+  </div>
+  <p id="invite-status" role="status" aria-live="polite" hidden></p>
+  <a id="invite-link" href="https://wildfowl3113-bot.github.io/srpski/" hidden>https://wildfowl3113-bot.github.io/srpski/</a>
+</dialog>
 <script>const PAK={"300":[0,0,338517],"301":[1,0,344157],"302":[2,0,323757],"303":[3,0,348117],"304":[4,0,348957],"305":[5,0,347637],"306":[6,0,344037],"307":[7,0,347757],"308":[8,0,349557],"309":[9,0,356157],"310":[10,0,332517],"311":[11,0,346677],"312":[12,0,358917],"313":[13,0,346677],"314":[14,0,301677],"315":[15,0,320997],"316":[16,0,282957],"317":[17,0,286797],"318":[18,0,333237],"319":[19,0,291837],"320":[20,0,297237],"321":[21,0,279117],"322":[22,0,306597],"323":[23,0,292077],"324":[24,0,312477],"325":[25,0,297117],"326":[26,0,317277],"327":[27,0,292797],"328":[28,0,300957],"329":[29,0,304317],"330":[30,0,298917],"331":[31,0,286797],"332":[32,0,293997],"333":[33,0,296277],"334":[34,0,300237],"335":[35,0,305757],"336":[36,0,298917],"337":[37,0,296517],"338":[38,0,308157],"339":[39,0,303357],"340":[40,0,305037],"341":[41,0,311757],"342":[42,0,315717],"343":[43,0,302277],"344":[44,0,297357],"345":[45,0,303837],"346":[46,0,294597],"347":[47,0,304917],"348":[48,0,304677],"349":[49,0,314397],"350":[50,0,294237],"351":[51,0,303477],"352":[52,0,297117],"353":[53,0,314037],"354":[54,0,317277],"355":[55,0,303117],"356":[56,0,317637],"357":[57,0,293397],"358":[58,0,298797],"359":[59,0,321717],"360":[60,0,309957],"361":[61,0,313077],"362":[62,0,315957],"363":[63,0,307797],"364":[64,0,284397],"365":[65,0,312837],"366":[66,0,307077],"367":[67,0,300357],"368":[68,0,307557],"369":[69,0,304077],"370":[70,0,311877],"371":[71,0,303717],"372":[72,0,303957],"373":[73,0,314157],"374":[74,0,296997]},PB={},pak=n=>PB[n]??=fetch(`golos-${String(n).padStart(2,"0")}.bin`).then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).catch(e=>{delete PB[n];throw e});
 {
 const $=s=>document.querySelector(s),M=$("#main"),N=$("#next"),G=$("#msg"),KEY="srpski-kurs-1",STEP=[1,3,7,16,35,70];
@@ -307,6 +319,7 @@ function open(steps,l,ws,at){for(const x of new Set([...(l?[...l.w.map(c=>c.w),l
 function show(){quiet();msg("");M.onclick=null;N.onclick=next;ready(true);run.steps[run.i]();M.scrollTop=0;$("#bar i").style.width=(run.i+1)/Math.max(1,run.steps.length)*100+"%";$("#step-count").textContent=`${run.i+1}/${run.steps.length}`;M.querySelector("h1")?.focus({preventScroll:true})}
 function next(){run.i++;run.i<run.steps.length?show():home()}
 async function lesson(l,at){
+ if(!at&&shouldInvite())return invite(()=>lesson(l,at));
  const nav=++studioNav; if(STUDIO){await STUDIO.prepare([...l.w,...(at?at.ws:due().filter(w=>!l.w.some(c=>c.w==w)).slice(0,2))]);if(nav!==studioNav)return;STUDIO.preload(LES[l.n+1]?.s)}
  const old=(at?at.ws:due().filter(w=>!l.w.some(c=>c.w==w)).slice(0,2)).map(w=>BY[w]),w=l.w,st=c=>()=>study(c,w.indexOf(c)+1),ch=c=>()=>choose(c);
  open([()=>sceneStep(l),...w.map(st),...(at?w:shuf(w)).map(ch),...(at?w:shuf(w)).map(c=>()=>write(c)),...old.map(c=>()=>write(c,true)),()=>pairs(l),...l.s.f[l.k].map(p=>()=>build(p)),()=>finish(l)],l,old.map(c=>c.w),at)}
@@ -371,18 +384,48 @@ function finish(l){
  const first=!P.done[l.id];P.done[l.id]=1;l.w.forEach(c=>{if(!P.st[c.w]||run.bad.has(c.w))P.st[c.w]=run.bad.has(c.w)?[0,day()]:[0,day()+STEP[0]]});save();
  const lit=c=>P.st[c.w],C=[200,170],pt=k=>{const a=(k/10)*2*Math.PI-Math.PI/2;return[200+148*Math.cos(a),170+128*Math.sin(a)]},nx=LES[l.n+1];
  M.innerHTML=head("Урок пройден",run.bad.size?`Повторим раньше: ${[...run.bad].map(z).join(", ")}`:"Без ошибок. Слова вернутся на повторение завтра.")+`<svg id="map" viewBox="0 0 400 340" role="img" aria-label="Слова сцены">${l.s.w.map((c,k)=>`<path d="M${C}L${pt(k)}" stroke="${lit(c)?"#D7F56B":"#66587E"}" stroke-width="${lit(c)?3:1.5}"/>`).join("")}<circle cx="200" cy="170" r="44" fill="#A797EF"/>${put(l.s.d[0],200,196,52)}${l.s.w.map((c,k)=>{const[x,y]=pt(k),w=Math.max(56,zt(c.w).length*9+20);return`<rect x="${Math.min(396-w,Math.max(4,x-w/2))}" y="${y-17}" width="${w}" height="34" rx="17" fill="${lit(c)?(run.bad.has(c.w)?"#a99a5c":"#D7F56B"):"#2b5263"}"/><text x="${Math.min(396-w/2,Math.max(4+w/2,x))}" y="${y+5}" fill="${lit(c)?"#1b2a22":"#c6d8e0"}" data-z="${esc(c.w)}">${esc(zt(c.w))}</text>`}).join("")}</svg><p>${l.k?"Все слова сцены открыты.":"Серые слова откроются во второй части этой сцены."}</p>`;
- ready(true,nx?(l.k?`Следующая сцена: ${nx.s.t}`:"Вторая часть сцены"):"К сценам");const go=()=>nx?lesson(nx):home();N.onclick=()=>first&&P.done[l.id^1]&&SC.filter(s=>P.done[s.id*2]&&P.done[s.id*2+1]).length%5==0?support(go,"Пропустить"):go();
+ ready(true,nx?(l.k?`Следующая сцена: ${nx.s.t}`:"Вторая часть сцены"):"К сценам");const go=()=>nx?lesson(nx):home();N.onclick=()=>first&&shouldInvite()?invite(go):go();
 }
 const PAY=[["С карты российского банка","2202203259000596","2202 2032 5900 0596",""],["С карты зарубежного банка","4032821106761615","4032 8211 0676 1615",""],["USDT, сеть Tron (TRC-20)","TEdBy7Aj4dcZVrJs2Fd5KNhnDoj7YTn5Z8","","Отправляйте только в сети Tron: перевод из другой сети потеряется."]];
 async function copy(t,el){try{await navigator.clipboard.writeText(t);return true}catch{}
  const a=document.createElement("textarea");a.value=t;a.readOnly=true;a.style.cssText="position:fixed;top:0;opacity:0";document.body.append(a);a.select();let k=false;try{k=document.execCommand("copy")}catch{}a.remove();if(!k){const s=getSelection();s.removeAllRanges();const g=document.createRange();g.selectNodeContents(el);s.addRange(g)}return k}
-function support(go,skip){
+// Invite once, after three distinct completed lessons. Existing progress is preserved.
+const shouldInvite=()=>!P.inviteSeen&&LES.filter(l=>P.done[l.id]).length===3;
+const SHARE_URL="https://wildfowl3113-bot.github.io/srpski/";
+function invite(go){
+ const d=$("#invite-dialog"),b=$("#invite-share"),status=$("#invite-status"),link=$("#invite-link");
+ if(d.open)return;
+ P.inviteSeen=true;save();
+ quiet();if(tts?.active())tts.stop().catch(()=>{});
+ status.hidden=true;status.textContent="";link.hidden=true;b.disabled=false;
+ const close=()=>{if(d.open)d.close();else d.removeAttribute("open")};
+ const next=()=>{close();go()};
+ $("#invite-continue").onclick=next;
+ $("#invite-support").onclick=()=>{close();support(go,"Продолжить обучение",true)};
+ d.oncancel=e=>{e.preventDefault();next()};
+ b.onclick=async()=>{
+   if(b.disabled)return;b.disabled=true;status.hidden=true;link.hidden=true;
+   try{
+     if(navigator.share){
+       try{await navigator.share({title:"Cards — Сербский по сценам",text:"Бесплатный курс сербского языка: слова, сцены и тренировки.",url:SHARE_URL});status.textContent="Спасибо, что помогаешь проекту!";status.hidden=false;return}
+       catch(e){if(e?.name==="AbortError")return}
+     }
+     // A copyable URL also works in browsers without a native share sheet.
+     link.hidden=false;
+     const ok=await copy(SHARE_URL,link);
+     status.textContent=ok?"Ссылка скопирована. Отправь её другу.":"Скопируй ссылку вручную и отправь другу.";
+     status.hidden=false;link.hidden=ok;
+   }finally{b.disabled=false}
+ };
+ d.showModal();b.focus({preventScroll:true});
+}
+function support(go,skip,expanded=false){
  $("#step-count").textContent="";quiet();if(tts?.active())tts.stop().catch(()=>{});msg("");$("#home").hidden=true;$("#wrap").hidden=false;$("#app").classList.remove("train");$("#app").classList.add("sup");$("#bar i").style.width=skip=="Пропустить"?"100%":"0";M.onclick=null;
  M.innerHTML=`<h1 tabindex="-1">Поддержать проект</h1><div class="don">${ic("red-heart")}<p>Это приложение создано на энтузиазме: оно бесплатное и некоммерческое.</p><p>Если оно вам помогает, вы можете поддержать проект. Деньги пойдут на новые картинки и живую озвучку.</p><button class="big" aria-expanded="false">Поддержать проект</button><ul class="pay" hidden>${PAY.map(([t,v,s,n],i)=>i==2&&/tgWebApp/.test(location.hash+location.search)?"":`<li><b>${t}</b><code>${s||v}</code>${n?`<small>${n}</small>`:""}<button data-c="${i}" aria-label="Скопировать: ${t}">Скопировать</button></li>`).join("")}</ul></div>`;
  const b=M.querySelector(".big"),u=M.querySelector(".pay");
  b.onclick=()=>{u.hidden=false;b.hidden=true;N.textContent=skip=="Пропустить"?"Дальше":skip;u.querySelector("button").focus({preventScroll:true});u.scrollIntoView({block:"nearest"})};
  u.onclick=async e=>{const c=e.target.closest("[data-c]");if(!c)return;const k=await copy(PAY[c.dataset.c][1],c.parentNode.querySelector("code"));u.querySelectorAll("[data-c]").forEach(x=>{x.textContent="Скопировать";x.classList.remove("ok")});c.textContent=k?"Скопировано":"Выделено: скопируйте вручную";c.classList.toggle("ok",k)};
- ready(true,skip);N.onclick=go;M.scrollTop=0;M.querySelector("h1").focus({preventScroll:true});
+ ready(true,skip);N.onclick=go;M.scrollTop=0;M.querySelector("h1").focus({preventScroll:true});if(expanded)b.click();
 }
 $("#sup").onclick=()=>support(home,"К сценам");
 // видимая высота: клавиатура и окно Telegram не должны закрывать нижнюю кнопку
@@ -454,5 +497,21 @@ if(/tgWebApp/.test(location.hash+location.search)){const pe=n=>{try{window.Teleg
 .studio-scene .dot{min-width:44px;min-height:44px;width:44px;height:44px}
 .studio-scene .dot>span{min-width:26px;width:26px;height:26px;padding:0;font-size:17px;line-height:1;border-width:2px;box-shadow:0 2px 5px #21172F40}
 .studio-scene .dot.on>span{color:#302B43;background:#D7F56B;border-color:white;min-width:26px;width:26px;height:26px;padding:0;font-size:15px;box-shadow:0 2px 5px #21172F40}
+</style>
+<style>
+#invite-dialog{width:min(420px,calc(100% - 28px));max-height:calc(100dvh - 34px);padding:26px 22px 22px;border:1px solid var(--line);border-radius:24px;background:var(--app);color:var(--ink);box-shadow:0 18px 70px #12081e55;overflow:auto;text-align:center}
+#invite-dialog::backdrop{background:#160f25a6;backdrop-filter:blur(3px)}
+.invite-emblem{display:grid;place-items:center;margin:0 auto 16px;width:84px;height:84px;border-radius:24px;background:var(--tile)}
+.invite-emblem svg{width:68px;height:68px}
+#invite-title{font-size:29px;font-weight:750;letter-spacing:-.7px;margin-bottom:16px;line-height:1.1}
+#invite-copy{font-size:16px;line-height:1.5;color:var(--soft);display:grid;gap:10px}
+.invite-actions{display:grid;gap:9px;margin-top:22px}
+.invite-actions button{height:auto;min-height:50px;border-radius:13px;border:1px solid var(--line);padding:10px 12px;font-size:16px;font-weight:650;line-height:1.25;background:var(--tile);color:var(--ink)}
+#invite-share{background:#D7F56B;border-color:#D7F56B;color:#251b35;font-weight:750}
+#invite-continue{background:transparent;border-color:transparent;color:var(--ink)}
+#invite-share:disabled{opacity:.6}
+#invite-status{font-size:13px;margin-top:12px;color:var(--soft)}
+#invite-link{display:block;margin:8px 0 0;overflow-wrap:anywhere;font-size:13px;color:var(--ink)}
+@media(max-height:580px){#invite-dialog{padding:18px 16px}.invite-emblem{width:58px;height:58px;margin-bottom:10px}.invite-emblem svg{width:50px;height:50px}#invite-title{font-size:25px;margin-bottom:12px}#invite-copy{font-size:14px;gap:7px}.invite-actions{margin-top:14px;gap:6px}.invite-actions button{min-height:44px;font-size:15px}}
 </style>
 </body></html>
